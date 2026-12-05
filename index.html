@@ -1372,6 +1372,9 @@ en: {
     star: "⭐ = the clearest voice found on this device. Changing it plays a sample.", speed: "Speed:",
     twice: "Say each word twice", meaning: "Also read the meaning out loud", test: "▶️ Test a word", testParts: "🧩 Test in parts", online: "online", done: "Done",
     rates: ["Very slow", "Slow", "A little slow", "Normal"],
+    accent: "Accent", accUS: "🇺🇸 American English", accES: "🇲🇽 English with a Spanish accent",
+    accNote: "A Spanish voice reads the English words, so they sound the way a Spanish speaker would say them. Some words may sound less like standard English, so test it first.",
+    accNone: "This device has no Spanish voice yet. Add one in your device's speech settings (see the tips below).",
     tip: `<b>Want an even clearer voice?</b><br>• <b>Chrome:</b> “Google US English” is very clear (it needs internet).<br>• <b>Mac:</b> System Settings → Accessibility → Spoken Content → System voice → Manage Voices… → download <b>Ava (Premium)</b> or another Premium/Enhanced voice, then reload this page.<br>• <b>iPad:</b> Settings → Accessibility → Spoken Content → Voices → English, then download a Premium/Enhanced voice.` },
   sample: "fearlessness",
 },
@@ -1524,7 +1527,7 @@ for (const lv of LV_KEYS) {
 
 /* ---------- saved progress (local only, separate per language) ---------- */
 const KEY = ES ? "word-builder-lab-es-v1" : "word-builder-lab-v1";
-let P = { level: "medium", stars: {}, best: {}, muted: false, voiceName: "", rate: 0.8, sayTwice: true, sayMeaning: false, showEn: false };
+let P = { level: "medium", stars: {}, best: {}, muted: false, voiceName: "", rate: 0.8, sayTwice: true, sayMeaning: false, showEn: false, accent: "us" };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) P = { ...P, ...s }; } catch (e) {}
 if (Object.values(P.stars || {}).some((v) => typeof v === "number")) P.stars = { medium: P.stars };
 if (typeof (P.best || {}).quiz === "number" || typeof (P.best || {}).split === "number") P.best = { medium: P.best };
@@ -1550,6 +1553,7 @@ function tone(f, dur = 0.12, type = "sine", vol = 0.15, delay = 0) {
   if (P.muted) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
     const t = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain();
     o.type = type; o.frequency.setValueAtTime(f, t);
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
@@ -2101,11 +2105,14 @@ document.addEventListener("pointercancel", (e) => endFactoryDrag(e, true));
 const speechOK = "speechSynthesis" in window;
 const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Deranged|Hysterical/i;
 const CHARACTER = /Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Abuel|Rocko|Eddy|Flo\b|Reed|Sandy|Shelley|Princess/i;
+// the English game can be read by a Spanish voice (English with a Spanish accent)
+const voiceLang = () => (ES || P.accent === "es" ? "es" : "en");
 function voiceScore(v) {
-  if (!new RegExp("^" + LANG, "i").test(v.lang) || NOVELTY.test(v.name)) return -1;
+  const VL = voiceLang();
+  if (!new RegExp("^" + VL, "i").test(v.lang) || NOVELTY.test(v.name)) return -1;
   const n = v.name;
   let s;
-  if (ES) {
+  if (VL === "es") {
     s = /premium/i.test(n) ? 100 : /natural/i.test(n) ? 96 : /mejorada|enhanced/i.test(n) ? 92 : /^Google español de Estados Unidos/i.test(n) ? 88
       : /^Google español/i.test(n) ? 84 : /siri/i.test(n) ? 85
       : /Paulina|Mónica|Monica|Juan|Jorge|Diego|Angélica|Angelica|Francisca|Isabela|Marisol|Soledad|Carlos|Elvira|Dalia|Jimena|Lucía|Lucia/i.test(n) ? 65 : CHARACTER.test(n) ? 20 : 40;
@@ -2127,28 +2134,43 @@ function pickVoice(localOnly = false) {
   return (!localOnly && P.voiceName && list.find((v) => v.name === P.voiceName)) || list[0] || null;
 }
 let speakToken = 0;
+const liveUtts = [];   // keep references so mobile Safari doesn't drop utterances mid-sentence
 function speakSeq(items, force = false) {
-  if (!speechOK || (P.muted && !force)) return;
-  const token = ++speakToken;
-  try { speechSynthesis.cancel(); } catch (e) {}
+  if (!speechOK || (P.muted && !force) || !items.length) return;
+  const token = ++speakToken, synth = speechSynthesis;
+  try { if (synth.speaking || synth.pending) synth.cancel(); synth.resume && synth.resume(); } catch (e) {}
   let i = 0, localOnly = false;
   const next = () => {
     if (token !== speakToken || i >= items.length) return;
     const it = items[i], u = new SpeechSynthesisUtterance(it.text), v = pickVoice(localOnly);
-    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = ES ? "es-MX" : "en-US";
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = voiceLang() === "es" ? "es-MX" : "en-US";
     u.rate = Math.max(0.4, Math.min(1.2, (P.rate || 0.8) * (it.slow || 1)));
-    let done = false;
+    u.volume = 1;
+    let done = false, started = false;
     const fin = () => { if (done) return; done = true; i++; setTimeout(next, it.gap ?? 300); };
+    u.onstart = () => { started = true; };
     u.onend = fin;
     u.onerror = (e) => {
       if (!done && !localOnly && v && !v.localService && e.error !== "interrupted" && e.error !== "canceled") { done = true; localOnly = true; setTimeout(next, 50); }
       else fin();
     };
-    setTimeout(fin, 2500 + (it.text.length * 180) / u.rate);
-    try { speechSynthesis.speak(u); } catch (e) { fin(); }
+    liveUtts.push(u); if (liveUtts.length > 20) liveUtts.shift();
+    try { synth.speak(u); } catch (e) { fin(); return; }
+    // some desktop browsers drop a word spoken right after cancel(): try once more if it never started
+    setTimeout(() => { if (token === speakToken && !started && !done && !synth.speaking) { try { synth.cancel(); synth.speak(u); } catch (e) {} } }, 400);
+    setTimeout(fin, 3000 + (it.text.length * 180) / u.rate);   // safety net if a browser never fires onend
   };
-  setTimeout(next, 150);
+  next();   // start speaking right away: phones only allow speech that begins inside the tap
 }
+// phones need one sound started from a tap before they allow any audio: unlock speech and sound effects on the first touch
+let audioUnlocked = false;
+function unlockAudio() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) {}
+  if (speechOK) try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+}
+["pointerdown", "touchend", "keydown"].forEach((ev) => document.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
 const cleanMeaning = (m) => m.replace(/_+/g, ES ? "algo" : "blank").replace(/…/g, "").replace(/;/g, ",");
 function sayWord(c, slow = false, force = false) {
   const items = [{ text: c.word, slow: slow ? 0.7 : 1, gap: 700 }];
@@ -2159,8 +2181,11 @@ function sayWord(c, slow = false, force = false) {
 const sayWordQuick = (w) => speakSeq([{ text: w }]);
 const PRON = ES ? { s: "ese", i: "i" } : { un: "un", dis: "diss", non: "non", in: "in", im: "im", re: "ree", pre: "pree", mis: "miss", over: "over",
   ful: "full", less: "less", ness: "ness", er: "er", est: "est", ly: "lee", able: "uh-bull", ment: "ment", ing: "ing", ed: "ed", y: "ee", ion: "shun" };
+const PRON_EN_ES = { un: "an", dis: "dis", non: "non", in: "in", im: "im", re: "ri", pre: "pri", mis: "mis", over: "óuver",
+  ful: "ful", less: "les", ness: "nes", er: "er", est: "est", ly: "li", able: "éibol", ment: "ment", ing: "ing", ed: "ed", y: "i", ion: "shon" };
 function sayParts(c, force = false) {
-  const items = c.parts.map((p, i) => ({ text: partType(c, i) === "root" ? p : PRON[p] || p, slow: 0.85, gap: 550 }));
+  const pron = !ES && P.accent === "es" ? PRON_EN_ES : PRON;
+  const items = c.parts.map((p, i) => ({ text: partType(c, i) === "root" ? p : pron[p] || p, slow: 0.85, gap: 550 }));
   items.push({ text: c.word, gap: 0 });
   speakSeq(items, force);
 }
@@ -2170,6 +2195,9 @@ function voiceHTML() {
   const V = tx.voice, list = voiceList(), cur = pickVoice();
   return `<div class="vbox card"><div class="bar"><h2>${V.title}</h2><button class="back" data-act="vclose" aria-label="Close">✕</button></div>
     ${!speechOK ? `<p style="font-size:18px">${V.none}</p>` : `
+    ${ES ? "" : `<label class="vlab">${V.accent}
+      <select id="vacc"><option value="us" ${P.accent !== "es" ? "selected" : ""}>${V.accUS}</option><option value="es" ${P.accent === "es" ? "selected" : ""}>${V.accES}</option></select>
+      <span class="vnote">${P.accent === "es" ? (list.length ? V.accNote : V.accNone) : ""}</span></label>`}
     <label class="vlab">${V.voice}
       <select id="vsel">${list.map((v, i) => `<option value="${v.name}" ${cur && v.name === cur.name ? "selected" : ""}>${i === 0 ? "⭐ " : ""}${v.name} (${v.lang})${v.localService ? "" : " · " + V.online}</option>`).join("")}</select>
       <span class="vnote">${V.star}</span></label>
@@ -2190,6 +2218,7 @@ if (speechOK) {
 document.addEventListener("change", (e) => {
   const t = e.target;
   if (t.id === "vsel") { P.voiceName = t.value; save(); sayWord(SAMPLE(), false, true); }
+  if (t.id === "vacc") { P.accent = t.value; P.voiceName = ""; save(); const m = document.getElementById("vmodal"); if (m) m.innerHTML = voiceHTML(); sayWord(SAMPLE(), false, true); }
   if (t.id === "vrate") { P.rate = +t.value; save(); sayWord(SAMPLE(), false, true); }
   if (t.id === "vtwice") { P.sayTwice = t.checked; save(); }
   if (t.id === "vmean") { P.sayMeaning = t.checked; save(); }
