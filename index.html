@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Word Builder Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Shrikhand&family=Bagel+Fat+One&display=swap" rel="stylesheet">
@@ -508,6 +508,208 @@ body{
 .skey.used{opacity:.2}
 .skey.wide{width:auto;padding:0 18px;border-radius:999px;font-size:19px}
 @media (max-width:680px){ .sbox{width:34px;height:46px;font-size:24px;border-radius:12px} .skey{width:34px;height:40px;font-size:18px} .sword{font-size:40px} }
+
+/* =========================================================
+   LANGUAGE PICKER + ENGLISH REVEAL
+   ========================================================= */
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:720px;margin:10px auto 0}
+.langcard .em{font-size:56px}
+.langcard h2{font-size:30px}
+.en{display:none;color:var(--muted);font-weight:400;font-style:italic}
+body.show-en .en{display:inline}
+.entog{cursor:pointer;font-size:14px;background-color:var(--rose-l)!important;color:var(--violet-d)}
+.smeanline{text-align:center;font-size:22px;margin:16px 0 0}
+.bar h2 small{font-size:18px;color:var(--muted);font-family:"Fredoka",sans-serif}
+
+/* =========================================================
+   RESPONSIVE: phones, tablets, touch screens
+   ========================================================= */
+#app{padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.menu .topbar{position:relative;z-index:3;flex-wrap:wrap}
+.bar{flex-wrap:wrap}
+.bar h2{min-width:0}
+
+/* letter boxes, keyboard and split word always fit on one line, at any width */
+.sboxes{container-type:inline-size;flex-wrap:nowrap}
+.sbox{width:min(50px,calc((100cqw - (var(--n) - 1) * 6px) / var(--n)));height:auto;aspect-ratio:5/6;font-size:min(34px,calc(62cqw / var(--n)));flex:0 0 auto}
+.skeys{container-type:inline-size;width:100%}
+.skrow{flex-wrap:nowrap;width:100%}
+.skrow.wrap,.skrow.tools{flex-wrap:wrap}
+.skey{width:min(50px,calc((100cqw - 9 * 6px) / 10));height:auto;aspect-ratio:1;font-size:min(24px,5cqw);padding:0;flex:0 0 auto}
+.skey.scr{width:min(56px,calc((100cqw - 9 * 6px) / 10));min-width:34px}
+.skey.wide{width:auto;height:46px;aspect-ratio:auto;font-size:17px;padding:0 16px}
+.splitword{container-type:inline-size;flex-wrap:nowrap}
+.let{width:min(52px,calc((100cqw - (var(--n) - 1) * clamp(12px,3cqw,26px)) / var(--n)));height:auto;aspect-ratio:52/70;font-size:min(42px,calc(72cqw / var(--n)));flex:0 0 auto}
+.cut{width:clamp(12px,3cqw,26px);height:auto;flex:0 0 auto;position:relative}
+.cut::before{height:75%}
+.cut.on::before{height:100%}
+.cut .hit,.cut::after{pointer-events:none}
+.cut{touch-action:manipulation}
+.cut:not(:disabled){cursor:pointer}
+.cut span{display:none}
+
+/* touch screens: no sticky hover wobble */
+@media (hover:none){
+  .tile:hover,.btn:hover,.back:hover,.icon:hover,.lvl:hover,.skey:hover,.logo .lt:hover,.mode:hover .em{animation:none!important}
+  .mode:hover{transform:none}
+  .fpiece:hover{scale:1}
+}
+
+/* tablets */
+@media (max-width:900px){
+  .mgrid{gap:14px}
+  .found{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+}
+
+/* phones */
+@media (max-width:600px){
+  body{background:
+    radial-gradient(circle at 0% 100%, transparent 0 70px, #E0694A 70px 86px, #F2B33D 86px 102px, #7E9A3A 102px 118px, #2F8F8A 118px 134px, transparent 134px),
+    radial-gradient(circle at 100% 0%, transparent 0 50px, #2F8F8A 50px 63px, #7E9A3A 63px 76px, #F2B33D 76px 89px, #E0694A 89px 102px, transparent 102px),
+    repeating-conic-gradient(from 0deg at 50% 115%, #FFE9C2 0deg 7deg, #FFF3DC 7deg 14deg);background-attachment:fixed}
+  #app{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .deco span{font-size:20px;opacity:.3}
+  .bub{opacity:.35}
+
+  /* menu */
+  .logo{gap:6px;padding-top:14px;margin-top:6px}
+  .logo .lt{width:clamp(32px,10vw,56px);height:clamp(32px,10vw,56px);font-size:clamp(18px,5.6vw,30px);border-width:3px}
+  .logo .gap{width:100%;height:0}
+  .logo:before{transform:translateX(-50%) scale(.55);transform-origin:50% 100%;bottom:40px}
+  .tag{font-size:16px;margin:10px 0 18px}
+  .levels{gap:6px;flex-wrap:nowrap}
+  .lvl{min-width:0;flex:1 1 0;padding:8px 4px;text-align:center}
+  .lvl b{font-size:16px}
+  .lvl span{font-size:11px}
+  .lvblurb{font-size:14px;margin:6px 0 16px}
+  .modes{grid-template-columns:1fr 1fr;gap:10px}
+  .mode{padding:12px 8px;border-radius:26px}
+  .mode .em{width:58px;height:58px;font-size:30px}
+  .mode h2{font-size:16px;margin:6px 0 4px}
+  .mode p{font-size:13px;line-height:1.3}
+  .mode .best{font-size:12px;margin-top:6px}
+  .langs .mode h2{font-size:22px}
+  .langs .mode p{font-size:15px}
+
+  /* shared chrome */
+  .bar{gap:6px;margin-bottom:8px}
+  .bar h2{font-size:19px;flex:1 1 60%}
+  .bar h2 small{font-size:14px}
+  .bar .lvpill{display:none}
+  .results .lvpill{font-size:13px}
+  .pill{padding:5px 10px;font-size:13px;box-shadow:0 3px 0 var(--brown)}
+  .entog{font-size:12px}
+  .back,.icon{width:40px;height:40px;font-size:19px;box-shadow:0 3px 0 var(--brown)}
+  .owl{gap:8px;margin:2px 0 10px}
+  .owl-face{font-size:34px}
+  .bubble{font-size:14px;padding:8px 12px;border-radius:20px}
+  .btn{font-size:16px;padding:10px 15px}
+  .btn.small{font-size:14px;padding:8px 12px}
+  .actions{gap:8px;margin:8px 0 12px}
+  .card{padding:14px;border-radius:26px}
+
+  /* workshop: bench and trays fit on one screen */
+  .bench{padding:12px 6px;gap:5px;border-radius:26px;flex-wrap:nowrap}
+  .plus{font-size:15px}
+  .slot{min-width:54px;height:44px;font-size:11px;padding:0 4px}
+  .tile{font-size:17px;padding:6px 12px;min-width:0;border-width:2.5px}
+  .tile.big{font-size:22px;padding:8px 14px}
+  .preview{font-size:17px;margin:6px 0 0;min-height:26px}
+  .trays{gap:8px}
+  .tray{padding:8px 10px 12px;border-radius:22px}
+  .tray h3{font-size:15px;margin-bottom:6px}
+  .tray h3 small{font-size:12px}
+  .tiles{gap:7px}
+  .progress{gap:8px;margin:14px 0 8px}
+  .stars{font-size:22px}
+  .count{font-size:15px}
+  .found{grid-template-columns:1fr 1fr;gap:8px}
+  .wcard{padding:8px 10px}
+  .wcard .word{font-size:18px}
+  .wcard .parts{font-size:14px}
+  .wcard .mean,.wcard .tip{font-size:13px}
+  .boxes i{width:12px;height:16px}
+
+  /* factory */
+  .ftop{gap:6px;margin-bottom:8px}
+  .ftarget{padding:10px 12px}
+  .ftarget .ask{font-size:14px}
+  .ftarget .fmean{font-size:21px}
+  .ftarget .fmsg{font-size:14px}
+  .arena{height:clamp(280px,48vh,400px);border-radius:28px}
+  .fpiece{font-size:16px;padding:5px 11px}
+  .belt{height:70px;left:8px;right:8px;bottom:8px;gap:6px}
+  .belt .ph{min-width:50px;height:40px;font-size:11px}
+  .belt .label{font-size:14px}
+  .belt .made{font-size:24px;padding:4px 16px}
+
+  /* match up */
+  .mgrid{grid-template-columns:minmax(88px,.85fr) 2fr;gap:8px}
+  .mcol{gap:8px}
+  .mcol h3{font-size:13px}
+  .mpart{font-size:16px;padding:6px 4px;min-height:50px}
+  .mcard{font-size:14px;padding:6px 10px;min-height:50px;border-radius:20px;gap:2px 6px}
+  .mcard .tile{font-size:12px;padding:2px 8px}
+  .mex{font-size:12px}
+  .mround{font-size:15px;padding:4px 12px}
+  .mcount{font-size:14px}
+
+  /* spell it */
+  .spellcard{padding:12px 8px}
+  .sstep span{font-size:12px;padding:3px 8px}
+  .smean{font-size:16px}
+  .sword{font-size:clamp(26px,8.5vw,40px)}
+  .sword span+span{margin-left:6px}
+  .sboxes{gap:4px;margin:12px 0 6px}
+  .sbox{border-width:2px;border-radius:10px;box-shadow:0 3px 0 var(--brown)}
+  .skrow{gap:4px}
+  .skey{border-width:2px;box-shadow:0 3px 0 var(--brown);width:min(42px,calc((100cqw - 9 * 4px) / 10))}
+  .skey.wide{height:40px;font-size:14px;padding:0 10px}
+  .shint{font-size:16px}
+
+  /* quiz */
+  .qcard{padding:18px 12px}
+  .qtext{font-size:19px}
+  .qtype{font-size:13px}
+  .opts{gap:10px;grid-template-columns:1fr}
+  .opt{font-size:17px;padding:12px 10px;border-radius:22px}
+  .explain{font-size:16px}
+  .explain .big{font-size:22px}
+
+  /* splitter */
+  .splitword{margin:14px 0 6px}
+  .let{border-width:2px;border-radius:10px;box-shadow:0 3px 0 var(--brown)}
+  .segs{gap:6px}
+  .seg{min-width:0;padding:6px 10px}
+  .seg b{font-size:18px}
+  .seg span{font-size:12px}
+  .smeanline{font-size:16px}
+
+  /* results, guide, voice */
+  .results{padding:24px 14px}
+  .results h2{font-size:30px}
+  .results .bigstars{font-size:48px}
+  .results .score{font-size:22px}
+  .gitem .gm{font-size:16px}
+  .vbox .bar h2{font-size:20px}
+  .vlab{font-size:16px}
+  .vchk{font-size:15px}
+  .vtip{font-size:13px}
+}
+
+/* very small phones */
+@media (max-width:360px){
+  .modes{grid-template-columns:1fr}
+  .tile{font-size:15px;padding:5px 9px}
+  .slot{min-width:46px}
+}
+
+/* short landscape phones */
+@media (max-height:500px) and (orientation:landscape){
+  .arena{height:clamp(220px,70vh,320px)}
+  .owl-face{font-size:28px}
+  .bubble{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -520,7 +722,7 @@ body{
 /* =========================================================
    WORD DATA
    ========================================================= */
-const PREFIX = {
+const PREFIX_EN = {
   un:  { m: "not / the opposite of", g: "not" },
   dis: { m: "not / the opposite of", g: "not" },
   non: { m: "not", g: "not" },
@@ -531,7 +733,7 @@ const PREFIX = {
   mis: { m: "wrongly", g: "mis" },
   over:{ m: "too much", g: "over" },
 };
-const SUFFIX = {
+const SUFFIX_EN = {
   ful:  { m: "full of" },
   less: { m: "without" },
   ness: { m: "the state of being" },
@@ -547,7 +749,7 @@ const SUFFIX = {
 };
 
 // "parts=word|meaning"  (meaning optional). d = extra decoy tiles.
-const ROOTS = [
+const ROOTS_EN = [
 { r:"kind", d:"re ful", w:`
 un+kind=unkind|not kind; mean
 kind+ness=kindness|being kind to others
@@ -797,17 +999,280 @@ obey+ing=obeying
 dis+obey+ing=disobeying`},
 ];
 
+/* =========================================================
+   SPANISH WORD DATA (Spanish meaning, English meaning, group)
+   ========================================================= */
+const PREFIX_ES = {
+  des:  { m: "no / lo contrario de", en: "not / the opposite of", g: "not" },
+  in:   { m: "no", en: "not", g: "not" },
+  im:   { m: "no (antes de p o b)", en: "not (before p or b)", g: "not" },
+  i:    { m: "no (antes de l o r)", en: "not (before l or r)", g: "not" },
+  re:   { m: "otra vez", en: "again", g: "re" },
+  pre:  { m: "antes", en: "before", g: "pre" },
+  sobre:{ m: "encima / demasiado", en: "over / too much", g: "sobre" },
+  sub:  { m: "debajo", en: "under", g: "sub" },
+};
+const SUFFIX_ES = {
+  mente: { m: "de manera…", en: "in a ___ way (-ly)", g: "mente" },
+  idad:  { m: "la cualidad de ser…", en: "the quality of being… (-ity)", g: "quality" },
+  tad:   { m: "la cualidad de ser…", en: "the quality of being…", g: "quality" },
+  eza:   { m: "la cualidad de ser…", en: "the quality of being… (-ness)", g: "quality" },
+  ez:    { m: "la cualidad de ser…", en: "the quality of being…", g: "quality" },
+  itud:  { m: "la cualidad de ser…", en: "the quality of being…", g: "quality" },
+  es:    { m: "más de uno (plural)", en: "more than one (plural)", g: "plural" },
+  s:     { m: "más de uno (plural)", en: "more than one (plural)", g: "plural" },
+  ito:   { m: "pequeño", en: "small", g: "small" },
+  ita:   { m: "pequeña", en: "small", g: "small" },
+  illa:  { m: "pequeña", en: "small", g: "small" },
+  ote:   { m: "grande", en: "big", g: "big" },
+  ota:   { m: "grande", en: "big", g: "big" },
+  ísimo: { m: "muy, muy…", en: "very, very…", g: "isimo" },
+  ero:   { m: "persona u objeto relacionado con…", en: "person or thing related to…", g: "ero" },
+  era:   { m: "lugar u objeto para…", en: "place or holder for…", g: "era" },
+  ista:  { m: "persona que se dedica a…", en: "person who does… (-ist)", g: "person" },
+  ería:  { m: "tienda o lugar de…", en: "shop or place for…", g: "eria" },
+  dor:   { m: "persona o cosa que…", en: "person or thing that… (-er)", g: "person" },
+  dora:  { m: "máquina que…", en: "machine that…", g: "dora" },
+  ble:   { m: "que se puede…", en: "can be done (-able)", g: "ble" },
+  ando:  { m: "haciéndolo ahora", en: "doing it now (-ing)", g: "ing" },
+  iendo: { m: "haciéndolo ahora", en: "doing it now (-ing)", g: "ing" },
+  ado:   { m: "ya pasó", en: "already done (-ed)", g: "ed" },
+  ido:   { m: "ya pasó", en: "already done (-ed)", g: "ed" },
+  iente: { m: "persona que…", en: "person who…", g: "person" },
+  ar:    { m: "lo convierte en verbo", en: "makes it a verb", g: "ar" },
+  ino:   { m: "relacionado con…", en: "related to…", g: "ino" },
+};
+// "parts=word|Spanish meaning|English meaning|tip code (optional)"
+const ROOTS_ES = [
+{ r:"flor", d:"re mente", w:`
+flor+es=flores|más de una flor|flowers
+flor+ero=florero|vaso para poner flores|vase
+flor+ista=florista|persona que vende flores|florist
+flor+ería=florería|tienda de flores|flower shop`},
+{ r:"casa", d:"des mente", w:`
+casa+s=casas|más de una casa|houses
+casa+ita=casita|una casa pequeña|a little house|v
+casa+ota=casota|una casa muy grande|a big house|v
+casa+ero=casero|hecho en casa|homemade|v`},
+{ r:"perro", d:"re mente", w:`
+perro+s=perros|más de un perro|dogs
+perro+ito=perrito|un perro pequeño|a puppy|v
+perro+ote=perrote|un perro muy grande|a big dog|v
+perro+era=perrera|lugar donde se cuidan perros|dog kennel|v`},
+{ r:"libro", d:"des mente", w:`
+libro+s=libros|más de un libro|books
+libro+ito=librito|un libro pequeño|a little book|v
+libro+ero=librero|mueble para guardar libros|bookcase|v
+libro+ería=librería|tienda de libros|bookstore|v`},
+{ r:"zapato", d:"re mente", w:`
+zapato+s=zapatos|más de un zapato|shoes
+zapato+ero=zapatero|persona que arregla zapatos|shoemaker|v
+zapato+ería=zapatería|tienda de zapatos|shoe store|v
+zapato+illa=zapatilla|zapato cómodo o tenis|slipper / sneaker|v`},
+{ r:"feliz", d:"des ito", w:`
+in+feliz=infeliz|que no es feliz; triste|unhappy
+feliz+mente=felizmente|de manera feliz|happily
+feliz+es=felices|más de una persona feliz|happy (plural)|zc
+feliz+idad=felicidad|el sentimiento de estar feliz|happiness|zc
+in+feliz+idad=infelicidad|el sentimiento de estar triste|unhappiness|zc`},
+{ r:"orden", d:"in ito", w:`
+des+orden=desorden|cuando nada está en su lugar|a mess
+orden+ar=ordenar|poner las cosas en su lugar|to tidy up
+orden+ado=ordenado|que tiene todo en su lugar|tidy
+des+orden+ado=desordenado|que no tiene nada en su lugar|messy`},
+{ r:"triste", d:"des in", w:`
+triste+eza=tristeza|el sentimiento de estar triste|sadness|v
+triste+mente=tristemente|de manera triste|sadly
+triste+ísimo=tristísimo|muy, muy triste|very, very sad|v`},
+{ r:"leal", d:"re ito", w:`
+des+leal=desleal|que no es leal|disloyal
+leal+tad=lealtad|ser fiel a alguien|loyalty
+leal+mente=lealmente|de manera leal|loyally
+des+leal+tad=deslealtad|no ser fiel a alguien|disloyalty`},
+{ r:"legal", d:"des ito", w:`
+i+legal=ilegal|que va contra la ley|illegal
+legal+mente=legalmente|según la ley|legally
+legal+idad=legalidad|lo que permite la ley|legality
+i+legal+mente=ilegalmente|contra la ley|illegally`},
+{ r:"útil", d:"des ito", w:`
+in+útil=inútil|que no sirve para nada|useless
+útil+mente=útilmente|de manera útil|usefully
+útil+idad=utilidad|lo útil que es algo|usefulness|ac
+in+útil+mente=inútilmente|sin ningún resultado|uselessly`},
+{ r:"posible", d:"des ito", w:`
+im+posible=imposible|que no puede pasar|impossible
+posible+mente=posiblemente|tal vez|possibly
+posible+idad=posibilidad|algo que puede pasar|possibility|bil
+im+posible+idad=imposibilidad|algo que no puede pasar|impossibility|bil`},
+{ r:"mar", d:"des mente", w:`
+mar+es=mares|más de un mar|seas
+mar+ino=marino|que viene del mar|marine; a sailor
+sub+mar+ino=submarino|barco que va debajo del agua|a submarine`},
+{ r:"pan", d:"re mente", w:`
+pan+es=panes|más de un pan|loaves of bread
+pan+ero=panadero|persona que hace pan|a baker|ad
+pan+ería=panadería|tienda donde se hace pan|a bakery|ad`},
+{ r:"lavar", d:"in mente", w:`
+pre+lavar=prelavar|lavar antes|to prewash
+lavar+ble=lavable|que se puede lavar|washable|vb
+lavar+dora=lavadora|máquina que lava la ropa|a washing machine|vb
+lavar+ando=lavando|lavar ahora mismo|washing|vb
+lavar+ado=lavado|ya está limpio|washed|vb`},
+{ r:"contar", d:"pre mente", w:`
+re+contar=recontar|contar otra vez|to recount
+des+contar=descontar|restar dinero de un precio|to discount
+contar+dor=contador|persona que lleva las cuentas|an accountant|vb
+contar+ble=contable|que se puede contar|countable|vb`},
+{ r:"jugar", d:"in mente", w:`
+jugar+dor=jugador|persona que juega|a player|vb
+jugar+ble=jugable|que se puede jugar|playable|vb
+jugar+ando=jugando|jugar ahora mismo|playing|vb
+jugar+ado=jugado|ya se jugó|played|vb`},
+{ r:"cubrir", d:"in mente", w:`
+des+cubrir=descubrir|encontrar algo nuevo|to discover
+re+cubrir=recubrir|cubrir otra vez|to re-cover
+des+cubrir+dor=descubridor|persona que descubre algo|a discoverer|vb`},
+{ r:"correcto", d:"des ito", w:`
+in+correcto=incorrecto|que no está bien|incorrect; wrong
+correcto+mente=correctamente|de la manera correcta|correctly|a
+in+correcto+mente=incorrectamente|de la manera equivocada|incorrectly|a`},
+{ r:"rápido", d:"des in", w:`
+rápido+mente=rápidamente|de manera rápida|quickly|a
+rápido+ez=rapidez|lo rápido que es algo|speed|av
+rápido+ísimo=rapidísimo|muy, muy rápido|super fast|av`},
+{ r:"bello", d:"des in", w:`
+bello+eza=belleza|lo bonito que es algo|beauty|v
+bello+mente=bellamente|de manera bella|beautifully|a
+bello+ísimo=bellísimo|muy, muy bello|very, very beautiful|v`},
+{ r:"lento", d:"des in", w:`
+lento+mente=lentamente|de manera lenta|slowly|a
+lento+itud=lentitud|lo lento que es algo|slowness|v
+lento+ísimo=lentísimo|muy, muy lento|very, very slow|v`},
+// ---- Hard-only roots (h:1) ----
+{ r:"cargar", h:1, d:"in ito", w:`
+des+cargar=descargar|quitar la carga; bajar un archivo|to unload; to download
+re+cargar=recargar|cargar otra vez|to recharge; to reload
+sobre+cargar=sobrecargar|cargar demasiado|to overload
+cargar+dor=cargador|aparato para cargar|a charger|vb
+re+cargar+ble=recargable|que se puede cargar otra vez|rechargeable|vb
+des+cargar+ble=descargable|que se puede descargar|downloadable|vb`},
+{ r:"conocer", h:1, d:"in mente", w:`
+des+conocer=desconocer|no saber algo|to not know
+re+conocer=reconocer|saber quién es al verlo|to recognize
+conocer+ido=conocido|que mucha gente conoce|well-known|vb
+des+conocer+ido=desconocido|que nadie conoce|unknown; a stranger|vb`},
+{ r:"vivir", h:1, d:"in mente", w:`
+re+vivir=revivir|volver a vivir|to revive
+sobre+vivir=sobrevivir|seguir vivo después de un peligro|to survive
+vivir+iendo=viviendo|vivir ahora mismo|living|vb
+sobre+vivir+iente=sobreviviente|persona que sobrevivió|a survivor|vb`},
+{ r:"agradable", h:1, d:"in ito", w:`
+des+agradable=desagradable|que no es agradable|unpleasant
+agradable+mente=agradablemente|de manera agradable|pleasantly
+des+agradable+mente=desagradablemente|de manera desagradable|unpleasantly`},
+];
+// how the spelling changes when parts join (shown as tips)
+const TIPS_ES = {
+  v: "Se quita la vocal final de la raíz antes del sufijo.",
+  zc: "La <b>z</b> cambia a <b>c</b> antes de <b>e</b> o <b>i</b>.",
+  a: "Antes de <b>-mente</b> se usa la forma femenina: la <b>o</b> cambia a <b>a</b>.",
+  vb: "Se quita la <b>-r</b> (o <b>-ar</b>, <b>-er</b>, <b>-ir</b>) del verbo antes del sufijo.",
+  ac: "La raíz pierde su acento al juntar las partes.",
+  av: "La raíz pierde su acento y su última vocal.",
+  bil: "<b>-ble</b> cambia a <b>-bil-</b> antes de <b>-idad</b>.",
+  ad: "Se agrega <b>-ad-</b> en medio: pan + ad + ería.",
+};
+// Match Up: [type, part, Spanish meaning, English meaning, example, level, meaning group]
+const MATCH_ES = [
+  ["pre","des","no / lo contrario de","not / the opposite of","deshacer",1,"not"], ["pre","re","otra vez","again","releer",1],
+  ["pre","pre","antes","before","prehistoria",1], ["pre","sub","debajo","under","submarino",1], ["pre","bi","dos","two","bicicleta",1],
+  ["pre","in","no","not","inútil",1,"not"],
+  ["pre","sobre","encima / demasiado","over / too much","sobrecargar",2], ["pre","tri","tres","three","triángulo",2],
+  ["pre","im","no","not","imposible",2,"not"], ["pre","mono","uno","one","monociclo",2], ["pre","multi","muchos","many","multicolor",2],
+  ["pre","anti","contra","against","antivirus",2,"against"],
+  ["pre","inter","entre","between","internacional",3], ["pre","super","más que / encima","above / extra","superhéroe",3],
+  ["pre","auto","por sí mismo","by itself / self","autorretrato",3], ["pre","trans","a través de","across","transporte",3],
+  ["pre","semi","medio / la mitad","half","semicírculo",3], ["pre","i","no","not","ilegal",3,"not"], ["pre","contra","contra / lo opuesto","against","contraataque",3,"against"],
+  ["suf","ito","pequeño","small","perrito",1,"small"], ["suf","mente","de manera…","in a ___ way (-ly)","rápidamente",1],
+  ["suf","ero","persona que trabaja con…","person who works with…","panadero",1,"person"], ["suf","es","más de uno","more than one","flores",1],
+  ["suf","ísimo","muy, muy…","very, very…","grandísimo",1], ["suf","ería","tienda de…","shop for…","zapatería",1],
+  ["suf","dor","persona que…","person who… (-er)","jugador",2,"person"], ["suf","ble","que se puede…","can be done (-able)","lavable",2],
+  ["suf","oso","lleno de…","full of… (-ous)","miedoso",2], ["suf","idad","la cualidad de ser…","the quality of being…","felicidad",2,"quality"],
+  ["suf","ote","grande","big","perrote",2], ["suf","ista","persona que se dedica a…","person who does… (-ist)","artista",2,"person"],
+  ["suf","ción","la acción de…","the act of… (-tion)","creación",3], ["suf","eza","la cualidad de ser…","the quality of being… (-ness)","belleza",3,"quality"],
+  ["suf","ando","haciéndolo ahora","doing it now (-ing)","jugando",3], ["suf","azo","un golpe con…","a hit with…","portazo",3],
+  ["suf","illa","pequeña","small","zapatilla",3,"small"], ["suf","ado","ya pasó","already done (-ed)","jugado",3],
+  ["root","acua","agua","water","acuario",1], ["root","bio","vida","life","biología",1], ["root","geo","tierra","earth","geografía",1],
+  ["root","fono","sonido","sound","teléfono",1], ["root","foto","luz","light","fotografía",1], ["root","ciclo","círculo / rueda","circle / wheel","bicicleta",1],
+  ["root","audi","oír","hear","auditorio",1], ["root","ped","pie","foot","pedal",1],
+  ["root","port","llevar","carry","portátil",2], ["root","rupt","romper","break","erupción",2], ["root","grafo","escribir","write","autógrafo",2,"write"],
+  ["root","spect","mirar","look / see","espectador",2,"see"], ["root","dic","decir","say","diccionario",2], ["root","struct","construir","build","estructura",2],
+  ["root","termo","calor","heat","termómetro",2], ["root","tract","jalar / arrastrar","pull","tractor",2],
+  ["root","yect","lanzar","throw","proyectar",3], ["root","scrib","escribir","write","inscribir",3,"write"], ["root","vis","ver","see","visión",3,"see"],
+  ["root","mot","mover","move","motor",3], ["root","metro","medida","measure","centímetro",3], ["root","astro","estrella","star","astronauta",3],
+];
+
+/* =========================================================
+   LANGUAGE (chosen on the start screen; ?lang=en / ?lang=es also works)
+   ========================================================= */
+const LANG_KEY = "wbl-lang";
+let CHOSEN = null;
+try {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "en" || q === "es") localStorage.setItem(LANG_KEY, q);
+  CHOSEN = localStorage.getItem(LANG_KEY);
+} catch (e) {
+  const q = new URLSearchParams(location.search).get("lang");
+  CHOSEN = q === "en" || q === "es" ? q : null;
+}
+if (CHOSEN !== "en" && CHOSEN !== "es") CHOSEN = null;
+const LANG = CHOSEN || "en";
+const ES = LANG === "es";
+document.documentElement.lang = LANG;
+
+/* ---------- English Match Up data ---------- */
+// [type, part, meaning, example, level it first appears, meaning group]
+const MATCH_EN = [
+  ["pre","un","not","unhappy",1,"not"], ["pre","dis","not / the opposite of","dislike",1,"not"], ["pre","re","again","replay",1],
+  ["pre","pre","before","preview",1], ["pre","mis","wrongly","misspell",1], ["pre","over","too much","overeat",1],
+  ["pre","non","not","nonstop",2,"not"], ["pre","sub","under","submarine",2], ["pre","bi","two","bicycle",2], ["pre","tri","three","triangle",2],
+  ["pre","in","not","incorrect",3,"not"], ["pre","im","not","impossible",3,"not"], ["pre","tele","far away","telescope",3],
+  ["pre","inter","between","international",3], ["pre","micro","very small","microscope",3], ["pre","super","above / extra","superhero",3],
+  ["pre","anti","against","antifreeze",3], ["pre","trans","across","transport",3],
+  ["suf","ful","full of","hopeful",1,"full"], ["suf","less","without","fearless",1], ["suf","ness","the state of being","kindness",1],
+  ["suf","er","a person who…","teacher",1,"person"], ["suf","est","the most","tallest",1], ["suf","ly","in a ___ way","quickly",1],
+  ["suf","able","can be done","readable",2,"can"], ["suf","ment","the act or result of","payment",2], ["suf","ing","happening now","jumping",2],
+  ["suf","ed","already happened","jumped",2], ["suf","y","full of / having","rainy",2,"full"], ["suf","ion","the act of","action",2],
+  ["suf","ous","full of","joyous",3,"full"], ["suf","or","a person who…","actor",3,"person"], ["suf","ist","a person who…","artist",3,"person"],
+  ["suf","ible","can be done","visible",3,"can"], ["suf","ward","in the direction of","backward",3],
+  ["root","aqua","water","aquarium",1], ["root","bio","life","biology",1], ["root","geo","earth","geography",1], ["root","phon","sound","telephone",1],
+  ["root","photo","light","photograph",1], ["root","cycl","circle / wheel","bicycle",1], ["root","aud","hear","audio",1], ["root","ped","foot","pedal",1],
+  ["root","port","carry","portable",2], ["root","rupt","break","erupt",2], ["root","graph","write","autograph",2,"write"], ["root","spect","see / look","inspect",2,"see"],
+  ["root","dict","say","predict",2], ["root","struct","build","construct",2], ["root","therm","heat","thermometer",2], ["root","tract","pull","tractor",2],
+  ["root","ject","throw","eject",3], ["root","scrib","write","scribble",3,"write"], ["root","vis","see","vision",3,"see"],
+  ["root","mot","move","motor",3], ["root","meter","measure","centimeter",3], ["root","astro","star","astronaut",3],
+];
+
+/* ---------- pick the language pack ---------- */
+const PREFIX = ES ? PREFIX_ES : PREFIX_EN;
+const SUFFIX = ES ? SUFFIX_ES : SUFFIX_EN;
+const ROOTS = ES ? ROOTS_ES : ROOTS_EN;
+const MITEMS = ES
+  ? MATCH_ES.map(([t, v, m, en, ex, lv, g]) => ({ t, v, m, en, ex, lv, g: g || v }))
+  : MATCH_EN.map(([t, v, m, ex, lv, g]) => ({ t, v, m, en: "", ex, lv, g: g || v }));
+
 ROOTS.forEach((R) => {
   R.combos = R.w.trim().split("\n").map((line) => {
     const [lhs, rhs] = line.trim().split("=");
-    const [word, meaning] = rhs.split("|");
+    const [word, meaning, third, fourth] = rhs.split("|");
     const parts = lhs.split("+");
     const ri = parts.indexOf(R.r);
-    const c = { parts, word, meaning: meaning || "", key: lhs, ri, root: R.r,
+    const c = { parts, word, meaning: meaning || "", en: ES ? third || "" : "", tip: ES ? fourth || "" : "", key: lhs, ri, root: R.r,
       pre: parts.slice(0, ri), suf: parts.slice(ri + 1) };
     if (ri < 0 || c.pre.length > 1 || c.suf.length > 2) console.warn("bad combo", line);
-    [...c.pre].forEach((p) => { if (!PREFIX[p]) console.warn("unknown prefix", p); });
-    [...c.suf].forEach((s) => { if (!SUFFIX[s]) console.warn("unknown suffix", s); });
+    c.pre.forEach((p) => { if (!PREFIX[p]) console.warn("unknown prefix", p); });
+    c.suf.forEach((s) => { if (!SUFFIX[s]) console.warn("unknown suffix", s); });
+    if (c.tip && !TIPS_ES[c.tip]) console.warn("unknown tip", c.tip);
     return c;
   });
   R.map = new Map(R.combos.map((c, i) => [c.key, i]));
@@ -817,6 +1282,190 @@ ROOTS.forEach((R) => {
   R.pres = [...pres]; R.sufs = [...sufs];
 });
 const ALL = ROOTS.flatMap((R) => R.combos);
+const ROOT_BY = Object.fromEntries(ROOTS.map((R) => [R.r, R]));
+
+/* =========================================================
+   UI TEXT (English / Spanish)
+   ========================================================= */
+const STR = {
+en: {
+  title: "Word Builder Lab", logo: ["WORD", "LAB"],
+  tag1: "🌼 Far-out word fun! 🌼",
+  tag2: 'Snap <b class="c-pre">prefixes</b> and <b class="c-suf">suffixes</b> onto <b class="c-root">root words</b> to build brand-new words!',
+  chooseLevel: "Choose your level",
+  levels: { easy: ["Easy", "Grades 2–3", "One prefix OR one suffix. No tricky spelling changes."],
+            medium: ["Medium", "Grade 4", "Words with up to three parts, plus some spelling changes."],
+            hard: ["Hard", "Grade 5+", "Long words, new roots, extra decoy tiles, spelling traps and a faster clock."] },
+  modes: { work: ["Word Workshop", "Build as many words as you can from one root word."],
+           factory: ["Word Factory", "Grab the floating pieces and drop them on the belt before time runs out!"],
+           match: ["Match Up", "Drag each prefix, suffix and root onto what it means."],
+           spell: ["Spell It!", "Look, cover, spell, check! Hear a word and spell it letter by letter."],
+           quiz: ["Meaning Quiz", "Race the clock! What does the word, prefix or suffix mean?"],
+           split: ["Word Splitter", "Cut big words into their prefix, root and suffix."] },
+  starsEarned: (n) => `⭐ ${n} stars earned`, best: "Best", guideBtn: "📖 Prefix & Suffix Guide", langBtn: "🌐 Language",
+  voiceTitle: "Voice settings", sound: "Sound",
+  pickTitle: "Pick a Root Word", pickNote: "Find at least 3 words to earn a star and unlock the next root. Find them ALL for 3 stars!", nWords: (n) => `${n} words`,
+  prefix: "prefix", suffix: "suffix", root: "root", prefixes: "Prefixes", suffixes: "Suffixes", roots: "Roots",
+  goFront: "go in front", goEnd: "go at the end", removeTip: "Drag away or tap to remove",
+  build: "🔨 Build it!", clear: "🧽 Clear", hint: "💡 Hint", nextRoot: "Next root →", wordsCount: (n, t) => `${n} / ${t} words`, bonusWords: "🌟 Bonus words:",
+  workIntro: (r, n) => `Our root word is <b class="c-root">${r}</b>. <b>Drag</b> tiles onto the bench (or tap them), then hit <b>Build it!</b> There are <b>${n}</b> words hiding here.`,
+  snapFirst: "Snap on a prefix or a suffix first!",
+  oops: ["Hmm, that's not a real word. Try a different piece!", "Close! But that one isn't a word.", "Not quite! Swap a tile and try again.", "Nope, not a word, but keep experimenting!"],
+  already: (w) => `You already built <b>${w}</b>! Try a new mix.`,
+  bonusAgain: (w) => `You already found the bonus word <b>${w}</b>!`,
+  bonus: (w) => `🌟 Bonus word! <b>${w}</b> isn't on this level's list, but it IS a real word! +30`,
+  allFound: (n) => `🎉 You found ALL ${n} words! You're a word wizard!`,
+  threeStar: (w) => `⭐ <b>${w}</b>! That's 3 words, so you earned a star and unlocked the next root! Keep going for more stars.`,
+  means: (m) => ` means “${m}”.`, noHints: "No more hints right now. You can do it!", tryBuild: (h) => `💡 Try to build ${h}.`,
+  hintMeans: (m) => `a word that means “${m}”`, hintEnds: (a) => `a word that ends with -${a}`, hintStarts: (a) => `a word that starts with ${a}-`,
+  factoryAsk: "Build a word that means…", factoryHelp: "Grab the floating pieces and drop them on the belt <b>in order</b>.",
+  built: (n) => `🏭 ${n} built`, skip: "⏭ Skip (−3 sec)", beltDrop: "Drop pieces here, in order ➜",
+  fOops: "Oops! Those pieces don't make the word. Try a different piece or order!",
+  fSkipped: (b, w) => `Skipped! That one was ${b} = <b>${w}</b>.`, fEnd: (n) => `⏰ Time's up! You built ${n} word${n === 1 ? "" : "s"}.`,
+  score: "Score",
+  boardNames: { pre: "Prefix round", suf: "Suffix round", root: "Root round", mix: "Mixed round" },
+  boardOf: (a, b) => `Board ${a} of ${b}`, wordParts: "Word parts", meanings: "Meanings", like: "like",
+  mIntro: "<b>Drag</b> each word part onto its meaning, or tap a part and then tap the meaning.",
+  mGood: (p, m, ex, pts) => `<b>${p}</b> means “${m}”, like in <b>${ex}</b>. +${pts}`,
+  mNext: (n) => `<br>Board complete! Next up: <b>${n}</b>…`,
+  mBad: (p, m) => `Not quite! <b>${p}</b> doesn't mean “${m}”. Try another one!`,
+  mRound: (n, t) => `${n}! Match each ${{ pre: "prefix", suf: "suffix", root: "root", mix: "part" }[t]} to its meaning.`,
+  mEnd: (n, s, e, b) => `${n} matches in ${s} seconds with ${e} mistake${e === 1 ? "" : "s"}.${b ? ` Speed bonus +${b}!` : ""}`,
+  qKinds: { word: "Which word?", pickPre: "Pick the prefix", pickSuf: "Pick the suffix", prePow: "Prefix power", sufPow: "Suffix power", trap: "Spelling trap" },
+  qWhich: (m) => `Which word means <b>“${m}”</b>?`,
+  qPick: (isPre, r, m) => `Which ${isPre ? "prefix" : "suffix"} turns <b class="c-root">${r}</b> into a word that means <b>“${m}”</b>?`,
+  qMean: (isPre, f) => `What does the ${isPre ? "prefix" : "suffix"} <b>${f}</b> mean?`,
+  qSpell: "Which spelling is correct?",
+  exPick: (b, w, f, m) => `${b} = <b>${w}</b>. ${f} means “${m}”.`,
+  exMean: (f, m, w, wm) => `${f} means “${m}”, like in <b>${w}</b> (${wm}).`,
+  timeUp: "⏰ Time's up!", notQuite: "❌ Not quite!", next: "Next →", seeResults: "See results 🏁",
+  qEnd: (r, n) => `You got ${r} out of ${n} right.`,
+  splitIntro: "Tap the dotted lines to <b>cut</b> the word into its parts, then press <b>Check</b>.",
+  cutFirst: "Tap a dotted line between letters to make a cut first!",
+  splitGood: (w, n, pts) => `<b>${w}</b> has ${n} parts. +${pts}`,
+  splitReveal: (n) => `Here's how it splits. Look for <b>${n}</b> parts. You'll get the next one!`,
+  needCuts: (w, n, c) => `Not quite! Hint: <b>${w}</b> has <b>${n}</b> parts, so you need <b>${c}</b> cut${c > 1 ? "s" : ""}.`,
+  rootHint: (r) => `Not quite! Hint: the root word is <b class="c-root">${r}</b>.`,
+  nextWordMsg: "Next word! Where do the pieces snap apart?", rootWord: "root word",
+  wordMeans: (w, m) => `<b>${w}</b> means “${m}”`, check: "✔️ Check", resetCuts: "Reset cuts", nextWord: "Next word →",
+  splitEnd: (n) => `You split ${n} words.`, cutHere: "cut here",
+  res: ["Good try! 💪", "Nice work! 👍", "Great job! 🎉", "Word Champion! 🏆"], newBest: "🎊 New best score!", playAgain: "Play again", menu: "Menu",
+  scoreIs: (s) => `Score: ${s}`,
+  guideTitle: "Prefix & Suffix Guide",
+  guideIntro: `A <b class="c-root">root word</b> is the main part of a word. A <b class="c-pre">prefix</b> goes in <b>front</b> of the root and a <b class="c-suf">suffix</b> goes at the <b>end</b>. Each one changes what the word means!<br><br><span class="c-pre">un-</span> + <span class="c-root">kind</span> + <span class="c-suf">-ness</span> = <b>unkindness</b> (being mean)`,
+  rootsTitle: "Roots from Latin &amp; Greek", rootsNote: "Many English words are built on these old roots. You'll find them in Match Up.",
+  steps: { look: "👀 Look", cover: "🙈 Cover", spell: "✏️ Spell", check: "✔️ Check", listen: "👂 Listen" },
+  itMeans: "It means:", hear: "🔊 Hear it", slowly: "🐢 Slowly", inParts: "🧩 In parts", voiceBtn: "🗣️ Voice",
+  hideIt: "🙈 Hide it, I'm ready!", back: "⌫ Back",
+  lookMsg: "👀 <b>Look</b> at the word. Notice its parts, then say it out loud. When you're ready, hide it!",
+  listenMsg: "👂 <b>Listen</b> carefully, then spell the word. Tap 🔊 to hear it again.",
+  hiddenMsg: "🙈 It's hidden! Now <b>spell</b> it. Tap 🔊 if you want to hear it again.",
+  fillFirst: "Fill in every box first, then check!",
+  spelled: (w, pts) => `You spelled <b>${w}</b>! +${pts}`,
+  spellReveal: (w) => `Good try! It's spelled <b>${w}</b>. The yellow boxes are the letters to remember.`,
+  almost: (n) => `Almost! The green letters are right. Fix the <b>${n}</b> red box${n > 1 ? "es" : ""}.`,
+  hintWord: "Hint:", letterIs: (i, ch) => `💡 Letter ${i} is <b>${ch}</b>.`, watchOut: "Watch out: the spelling changes when the parts join!",
+  spellEnd: (r, n) => `You spelled ${r} of ${n} words correctly.`,
+  speakMeans: "It means:",
+  cheers: ["Far out!", "Groovy!", "Right on!", "Outta sight!", "Totally groovy!", "You got it!", "Word wizard!", "Can you dig it? Yes!"],
+  voice: { title: "🗣️ Voice settings", none: "This browser can't read words out loud. Try Chrome, Safari or Edge.", voice: "Voice",
+    star: "⭐ = the clearest voice found on this device. Changing it plays a sample.", speed: "Speed:",
+    twice: "Say each word twice", meaning: "Also read the meaning out loud", test: "▶️ Test a word", testParts: "🧩 Test in parts", online: "online", done: "Done",
+    rates: ["Very slow", "Slow", "A little slow", "Normal"],
+    tip: `<b>Want an even clearer voice?</b><br>• <b>Chrome:</b> “Google US English” is very clear (it needs internet).<br>• <b>Mac:</b> System Settings → Accessibility → Spoken Content → System voice → Manage Voices… → download <b>Ava (Premium)</b> or another Premium/Enhanced voice, then reload this page.<br>• <b>iPad:</b> Settings → Accessibility → Spoken Content → Voices → English, then download a Premium/Enhanced voice.` },
+  sample: "fearlessness",
+},
+es: {
+  title: "Laboratorio de Palabras", logo: ["PALABRAS"],
+  tag1: "🌼 ¡Diversión con palabras a todo dar! 🌼",
+  tag2: 'Pega <b class="c-pre">prefijos</b> y <b class="c-suf">sufijos</b> a las <b class="c-root">raíces</b> para formar palabras nuevas.',
+  chooseLevel: "Elige tu nivel",
+  levels: { easy: ["Fácil", "2.º–3.º grado", "Un prefijo O un sufijo. Cambios de ortografía sencillos."],
+            medium: ["Medio", "4.º grado", "Palabras de hasta tres partes y algunos cambios de ortografía."],
+            hard: ["Difícil", "5.º grado o más", "Palabras largas, raíces nuevas, fichas trampa, trampas de ortografía y reloj más rápido."] },
+  modes: { work: ["Taller de Palabras", "Forma todas las palabras que puedas con una raíz."],
+           factory: ["Fábrica de Palabras", "¡Atrapa las piezas que flotan y ponlas en la banda antes de que se acabe el tiempo!"],
+           match: ["Une las Parejas", "Arrastra cada prefijo, sufijo y raíz a lo que significa."],
+           spell: ["¡A Deletrear!", "Mira, tapa, escribe y revisa. Escucha una palabra y escríbela letra por letra."],
+           quiz: ["Quiz de Significados", "¡Contra reloj! ¿Qué significa la palabra, el prefijo o el sufijo?"],
+           split: ["Corta Palabras", "Corta palabras largas en prefijo, raíz y sufijo."] },
+  starsEarned: (n) => `⭐ ${n} estrellas ganadas`, best: "Récord", guideBtn: "📖 Guía de prefijos y sufijos", langBtn: "🌐 Idioma",
+  voiceTitle: "Ajustes de voz", sound: "Sonido",
+  pickTitle: "Elige una raíz", pickNote: "Encuentra al menos 3 palabras para ganar una estrella y abrir la siguiente raíz. ¡Encuéntralas TODAS para 3 estrellas!", nWords: (n) => `${n} palabras`,
+  prefix: "prefijo", suffix: "sufijo", root: "raíz", prefixes: "Prefijos", suffixes: "Sufijos", roots: "Raíces",
+  goFront: "van al principio", goEnd: "van al final", removeTip: "Arrástrala fuera o tócala para quitarla",
+  build: "🔨 ¡Formar!", clear: "🧽 Borrar", hint: "💡 Pista", nextRoot: "Siguiente raíz →", wordsCount: (n, t) => `${n} / ${t} palabras`, bonusWords: "🌟 Palabras extra:",
+  workIntro: (r, n) => `Nuestra raíz es <b class="c-root">${r}</b>. <b>Arrastra</b> fichas a la mesa (o tócalas) y presiona <b>¡Formar!</b> Hay <b>${n}</b> palabras escondidas.`,
+  snapFirst: "¡Primero pega un prefijo o un sufijo!",
+  oops: ["Mmm, esa no es una palabra. ¡Prueba otra pieza!", "¡Casi! Pero esa no es una palabra.", "¡No exactamente! Cambia una ficha y prueba otra vez.", "No es una palabra, ¡pero sigue experimentando!"],
+  already: (w) => `¡Ya formaste <b>${w}</b>! Prueba otra combinación.`,
+  bonusAgain: (w) => `¡Ya encontraste la palabra extra <b>${w}</b>!`,
+  bonus: (w) => `🌟 ¡Palabra extra! <b>${w}</b> no está en la lista de este nivel, ¡pero SÍ es una palabra! +30`,
+  allFound: (n) => `🎉 ¡Encontraste las ${n} palabras! ¡Eres un mago de las palabras!`,
+  threeStar: (w) => `⭐ ¡<b>${w}</b>! Ya son 3 palabras: ganaste una estrella y abriste la siguiente raíz. ¡Sigue para ganar más!`,
+  means: (m) => ` significa “${m}”.`, noHints: "No quedan pistas. ¡Tú puedes!", tryBuild: (h) => `💡 Intenta formar ${h}.`,
+  hintMeans: (m) => `una palabra que significa “${m}”`, hintEnds: (a) => `una palabra que termina en -${a}`, hintStarts: (a) => `una palabra que empieza con ${a}-`,
+  factoryAsk: "Forma una palabra que significa…", factoryHelp: "Atrapa las piezas que flotan y ponlas en la banda <b>en orden</b>.",
+  built: (n) => `🏭 ${n} formadas`, skip: "⏭ Saltar (−3 s)", beltDrop: "Pon las piezas aquí, en orden ➜",
+  fOops: "¡Uy! Esas piezas no forman la palabra. ¡Prueba otra pieza u otro orden!",
+  fSkipped: (b, w) => `¡Saltada! Era ${b} = <b>${w}</b>.`, fEnd: (n) => `⏰ ¡Se acabó el tiempo! Formaste ${n} palabra${n === 1 ? "" : "s"}.`,
+  score: "Puntos",
+  boardNames: { pre: "Ronda de prefijos", suf: "Ronda de sufijos", root: "Ronda de raíces", mix: "Ronda mixta" },
+  boardOf: (a, b) => `Tablero ${a} de ${b}`, wordParts: "Partes", meanings: "Significados", like: "como en",
+  mIntro: "<b>Arrastra</b> cada parte a su significado, o toca una parte y luego su significado.",
+  mGood: (p, m, ex, pts) => `<b>${p}</b> significa “${m}”, como en <b>${ex}</b>. +${pts}`,
+  mNext: (n) => `<br>¡Tablero completo! Ahora: <b>${n}</b>…`,
+  mBad: (p, m) => `¡No exactamente! <b>${p}</b> no significa “${m}”. ¡Prueba otra!`,
+  mRound: (n, t) => `¡${n}! Une cada ${{ pre: "prefijo", suf: "sufijo", root: "raíz", mix: "parte" }[t]} con su significado.`,
+  mEnd: (n, s, e, b) => `${n} parejas en ${s} segundos con ${e} error${e === 1 ? "" : "es"}.${b ? ` ¡Bono de rapidez +${b}!` : ""}`,
+  qKinds: { word: "¿Qué palabra?", pickPre: "Elige el prefijo", pickSuf: "Elige el sufijo", prePow: "Poder del prefijo", sufPow: "Poder del sufijo", trap: "Trampa de ortografía" },
+  qWhich: (m) => `¿Qué palabra significa <b>“${m}”</b>?`,
+  qPick: (isPre, r, m) => `¿Qué ${isPre ? "prefijo" : "sufijo"} convierte <b class="c-root">${r}</b> en una palabra que significa <b>“${m}”</b>?`,
+  qMean: (isPre, f) => `¿Qué significa el ${isPre ? "prefijo" : "sufijo"} <b>${f}</b>?`,
+  qSpell: "¿Cuál se escribe bien?",
+  exPick: (b, w, f, m) => `${b} = <b>${w}</b>. ${f} significa “${m}”.`,
+  exMean: (f, m, w, wm) => `${f} significa “${m}”, como en <b>${w}</b> (${wm}).`,
+  timeUp: "⏰ ¡Se acabó el tiempo!", notQuite: "❌ ¡No exactamente!", next: "Siguiente →", seeResults: "Ver resultados 🏁",
+  qEnd: (r, n) => `Acertaste ${r} de ${n}.`,
+  splitIntro: "Toca las líneas punteadas para <b>cortar</b> la palabra en sus partes y luego presiona <b>Revisar</b>.",
+  cutFirst: "¡Primero toca una línea punteada entre dos letras para cortar!",
+  splitGood: (w, n, pts) => `<b>${w}</b> tiene ${n} partes. +${pts}`,
+  splitReveal: (n) => `Así se corta. Busca <b>${n}</b> partes. ¡La próxima te sale!`,
+  needCuts: (w, n, c) => `¡No exactamente! Pista: <b>${w}</b> tiene <b>${n}</b> partes, así que necesitas <b>${c}</b> corte${c > 1 ? "s" : ""}.`,
+  rootHint: (r) => `¡No exactamente! Pista: la raíz es <b class="c-root">${r}</b>.`,
+  nextWordMsg: "¡Siguiente palabra! ¿Dónde se separan las piezas?", rootWord: "raíz",
+  wordMeans: (w, m) => `<b>${w}</b> significa “${m}”`, check: "✔️ Revisar", resetCuts: "Quitar cortes", nextWord: "Siguiente palabra →",
+  splitEnd: (n) => `Cortaste ${n} palabras.`, cutHere: "cortar aquí",
+  res: ["¡Buen intento! 💪", "¡Bien hecho! 👍", "¡Excelente! 🎉", "¡Campeón de palabras! 🏆"], newBest: "🎊 ¡Nuevo récord!", playAgain: "Jugar otra vez", menu: "Menú",
+  scoreIs: (s) => `Puntos: ${s}`,
+  guideTitle: "Guía de prefijos y sufijos",
+  guideIntro: `La <b class="c-root">raíz</b> es la parte principal de una palabra. El <b class="c-pre">prefijo</b> va <b>antes</b> de la raíz y el <b class="c-suf">sufijo</b> va <b>al final</b>. ¡Cada uno cambia lo que significa la palabra!<br><br><span class="c-pre">in-</span> + <span class="c-root">feliz</span> + <span class="c-suf">-idad</span> = <b>infelicidad</b> (sentirse triste)`,
+  rootsTitle: "Raíces del latín y del griego", rootsNote: "Muchas palabras en español vienen de estas raíces antiguas. Las encontrarás en Une las Parejas.",
+  steps: { look: "👀 Mira", cover: "🙈 Tapa", spell: "✏️ Escribe", check: "✔️ Revisa", listen: "👂 Escucha" },
+  itMeans: "Significa:", hear: "🔊 Escuchar", slowly: "🐢 Despacio", inParts: "🧩 Por partes", voiceBtn: "🗣️ Voz",
+  hideIt: "🙈 ¡Tápala, estoy listo!", back: "⌫ Borrar",
+  lookMsg: "👀 <b>Mira</b> la palabra. Fíjate en sus partes y dila en voz alta. Cuando estés listo, ¡tápala!",
+  listenMsg: "👂 <b>Escucha</b> con atención y escribe la palabra. Toca 🔊 para oírla otra vez.",
+  hiddenMsg: "🙈 ¡Está tapada! Ahora <b>escríbela</b>. Toca 🔊 si quieres oírla otra vez.",
+  fillFirst: "¡Llena todas las casillas y luego revisa!",
+  spelled: (w, pts) => `¡Escribiste <b>${w}</b>! +${pts}`,
+  spellReveal: (w) => `¡Buen intento! Se escribe <b>${w}</b>. Las casillas amarillas son las letras que debes recordar.`,
+  almost: (n) => `¡Casi! Las letras verdes están bien. Corrige ${n === 1 ? "la casilla roja" : `las <b>${n}</b> casillas rojas`}.`,
+  hintWord: "Pista:", letterIs: (i, ch) => `💡 La letra ${i} es <b>${ch}</b>.`, watchOut: "¡Ojo! La ortografía cambia al juntar las partes.",
+  spellEnd: (r, n) => `Escribiste bien ${r} de ${n} palabras.`,
+  speakMeans: "Significa:",
+  cheers: ["¡Qué padre!", "¡A todo dar!", "¡Chévere!", "¡Genial!", "¡Súper!", "¡Bien hecho!", "¡Fantástico!", "¡Lo lograste!"],
+  voice: { title: "🗣️ Ajustes de voz", none: "Este navegador no puede leer palabras en voz alta. Prueba Chrome, Safari o Edge.", voice: "Voz",
+    star: "⭐ = la voz más clara de este dispositivo. Al cambiarla se oye un ejemplo.", speed: "Velocidad:",
+    twice: "Decir cada palabra dos veces", meaning: "Leer también el significado", test: "▶️ Probar una palabra", testParts: "🧩 Probar por partes", online: "en línea", done: "Listo",
+    rates: ["Muy despacio", "Despacio", "Un poco despacio", "Normal"],
+    tip: `<b>¿Quieres una voz todavía más clara?</b><br>• <b>Chrome:</b> “Google español de Estados Unidos” se oye muy claro (necesita internet).<br>• <b>Mac:</b> Ajustes del Sistema → Accesibilidad → Contenido leído → Voz del sistema → Gestionar voces… → descarga <b>Paulina (Mejorada)</b> u otra voz Mejorada/Premium y vuelve a cargar esta página.<br>• <b>iPad:</b> Ajustes → Accesibilidad → Contenido leído → Voces → Español y descarga una voz Mejorada/Premium.` },
+  sample: "felicidad",
+  showEn: "🇺🇸 Ver inglés", hideEn: "🇺🇸 Ocultar inglés",
+},
+};
+const tx = STR[LANG];
+document.title = tx.title;
 
 /* =========================================================
    HELPERS
@@ -827,8 +1476,14 @@ const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) {
 const partType = (c, i) => (i < c.ri ? "pre" : i === c.ri ? "root" : "suf");
 const label = (c, i) => { const t = partType(c, i), p = c.parts[i]; return t === "pre" ? p + "-" : t === "suf" ? "-" + p : p; };
 const breakdown = (c) => c.parts.map((p, i) => `<span class="c-${partType(c, i)}">${label(c, i)}</span>`).join(" + ");
+const enSpan = (en) => (ES && en ? `<span class="en"> · ${en}</span>` : "");
+const mean = (o) => (o && o.meaning !== undefined ? o.meaning + enSpan(o.en) : "");
+const affM = (T, a) => T[a].m + enSpan(T[a].en);
+const plainMean = (o) => o.meaning;
+const enBtn = () => (ES ? `<button class="pill entog" data-act="entog">${P.showEn ? tx.hideEn : tx.showEn}</button>` : "");
 function spellTip(c) {
   if (c.parts.join("") === c.word) return "";
+  if (ES) return "Ojo: " + (TIPS_ES[c.tip] || "la ortografía cambia un poco al juntar las partes.");
   if (c.suf.includes("able") && c.suf.includes("ly")) return "Spelling tip: <b>able + ly</b> becomes <b>ably</b>!";
   if (c.root.endsWith("y") && c.word.includes(c.root.slice(0, -1) + "i")) return "Spelling tip: the <b>y</b> changes to <b>i</b>!";
   if (c.root.endsWith("le") && c.suf.includes("ly")) return "Spelling tip: <b>-le + ly</b> becomes <b>-ly</b>!";
@@ -841,22 +1496,20 @@ const starsHTML = (n, max = 3) => Array.from({ length: max }, (_, i) => `<span c
    DIFFICULTY LEVELS
    ========================================================= */
 const LEVELS = {
-  easy:   { name: "Easy",   grade: "Grades 2–3", icon: "🌱", hints: 5, maxSuf: 1, extraDecoys: 0, qtime: 20, split: 6,
-            blurb: "One prefix OR one suffix. No tricky spelling changes." },
-  medium: { name: "Medium", grade: "Grade 4",    icon: "🌿", hints: 3, maxSuf: 2, extraDecoys: 0, qtime: 15, split: 8,
-            blurb: "Words with up to three parts, plus some spelling changes." },
-  hard:   { name: "Hard",   grade: "Grade 5+",   icon: "🌳", hints: 2, maxSuf: 2, extraDecoys: 2, qtime: 10, split: 8,
-            blurb: "Long words, new roots, extra decoy tiles, spelling traps and a faster clock." },
+  easy:   { icon: "🌱", hints: 5, maxSuf: 1, extraDecoys: 0, qtime: 20, split: 6 },
+  medium: { icon: "🌿", hints: 3, maxSuf: 2, extraDecoys: 0, qtime: 15, split: 8 },
+  hard:   { icon: "🌳", hints: 2, maxSuf: 2, extraDecoys: 2, qtime: 10, split: 8 },
 };
 const LV_KEYS = Object.keys(LEVELS);
-const ROOT_BY = Object.fromEntries(ROOTS.map((R) => [R.r, R]));
 const EASY_SKIP = new Set(["ion", "able", "ment", "y", "in", "im", "non"]);
 function inLevel(lv, c) {
-  if (lv === "easy") return c.parts.length === 2 && c.parts.join("") === c.word && !c.parts.some((p) => EASY_SKIP.has(p));
+  if (lv === "easy") {
+    if (ES) return c.parts.length === 2 && (!c.tip || c.tip === "v" || c.tip === "zc");
+    return c.parts.length === 2 && c.parts.join("") === c.word && !c.parts.some((p) => EASY_SKIP.has(p));
+  }
   if (lv === "medium") return c.parts.length <= 3;
   return true;
 }
-// LV[level] = that level's roots: { r, full (the ROOTS entry), combos, map, pres, sufs, decoys }
 const LV = {};
 for (const lv of LV_KEYS) {
   LV[lv] = ROOTS.filter((R) => !R.h || lv === "hard").map((R) => {
@@ -869,27 +1522,29 @@ for (const lv of LV_KEYS) {
   }).filter((x) => x.combos.length >= 3);
 }
 
-/* ---------- saved progress (local only) ---------- */
-const KEY = "word-builder-lab-v1";
-let P = { level: "medium", stars: {}, best: {}, muted: false, voiceName: "", rate: 0.8, sayTwice: true, sayMeaning: false };
+/* ---------- saved progress (local only, separate per language) ---------- */
+const KEY = ES ? "word-builder-lab-es-v1" : "word-builder-lab-v1";
+let P = { level: "medium", stars: {}, best: {}, muted: false, voiceName: "", rate: 0.8, sayTwice: true, sayMeaning: false, showEn: false };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) P = { ...P, ...s }; } catch (e) {}
-// older saves kept one flat set of stars and bests: treat them as Medium
 if (Object.values(P.stars || {}).some((v) => typeof v === "number")) P.stars = { medium: P.stars };
 if (typeof (P.best || {}).quiz === "number" || typeof (P.best || {}).split === "number") P.best = { medium: P.best };
 P.stars = P.stars || {}; P.best = P.best || {};
 for (const lv of LV_KEYS) { P.stars[lv] = P.stars[lv] || {}; P.best[lv] = { quiz: 0, split: 0, factory: 0, match: 0, spell: 0, ...(P.best[lv] || {}) }; }
 if (!LEVELS[P.level]) P.level = "medium";
 function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+document.body.classList.toggle("show-en", !!P.showEn);
 const L = () => LEVELS[P.level];
+const lvName = (lv = P.level) => tx.levels[lv][0];
 const roots = () => LV[P.level];
 const myStars = () => P.stars[P.level];
 const best = () => P.best[P.level];
 const totalStars = (lv = P.level) => LV[lv].reduce((t, R) => t + (P.stars[lv][R.r] || 0), 0);
 const unlocked = (i) => i === 0 || (myStars()[roots()[i - 1].r] || 0) >= 1;
-const lvPill = () => `<span class="lvpill">${L().icon} ${L().name}</span>`;
+const lvPill = () => `<span class="lvpill">${L().icon} ${lvName()}</span>`;
 const levelPool = () => roots().flatMap((R) => R.combos);
+const narrow = () => innerWidth < 560;
 
-/* ---------- sound ---------- */
+/* ---------- sound effects ---------- */
 let AC = null;
 function tone(f, dur = 0.12, type = "sine", vol = 0.15, delay = 0) {
   if (P.muted) return;
@@ -910,13 +1565,14 @@ const sfx = {
   cut: () => { tone(1500, 0.04, "square", 0.04); tone(900, 0.06, "square", 0.04, 0.03); },
 };
 
-/* ---------- confetti ---------- */
+/* ---------- confetti and bubble pops ---------- */
 const fx = document.getElementById("fx"), ctx = fx.getContext("2d");
 let bits = [], fxOn = false;
 function sizeFx() { const d = devicePixelRatio || 1; fx.width = innerWidth * d; fx.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
 addEventListener("resize", sizeFx); sizeFx();
 function confetti(x, y, n = 60) {
   const cols = ["#2F8F8A", "#F2B33D", "#E0694A", "#7E9A3A", "#B8566E", "#FFF7E8"];
+  if (narrow()) n = Math.round(n * 0.6);
   for (let i = 0; i < n; i++) bits.push({ x, y, vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 13 - 3,
     s: 6 + Math.random() * 7, c: pick(cols), r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, life: 90 + rand(50), dot: Math.random() < 0.4, ring: Math.random() < 0.3 });
   if (!fxOn) { fxOn = true; requestAnimationFrame(fxLoop); }
@@ -945,7 +1601,7 @@ function floater(el, text) {
    APP STATE + ROUTING
    ========================================================= */
 const $app = document.getElementById("app");
-let S = { screen: "menu" };
+let S = { screen: CHOSEN ? "menu" : "lang" };
 let timer = null, raf = null, fdrag = null;
 function clearTimers() {
   if (timer) { clearInterval(timer); timer = null; }
@@ -954,66 +1610,72 @@ function clearTimers() {
 }
 function go(screen, extra = {}) { clearTimers(); S = { screen, ...extra }; render(); scrollTo(0, 0); }
 function render() { $app.innerHTML = VIEWS[S.screen](); S.flash = null; S.shake = false; }
-
-const CHEERS = ["Far out!", "Groovy!", "Right on!", "Outta sight!", "Totally groovy!", "You got it!", "Word wizard!", "Can you dig it? Yes!"];
-const OOPS = ["Hmm, that's not a real word. Try a different piece!", "Close! But that one isn't a word.", "Not quite! Swap a tile and try again.", "Nope, not a word, but keep experimenting!"];
+const bubbleLogo = (words) => words.map((w, wi) => w.split("").map((ch, i) => `<span class="lt t${(i + wi * 4) % 3}" style="--d:${(i + wi * 4) * 0.08}s">${ch}</span>`).join("")).join('<span class="gap"></span>');
 
 /* =========================================================
    VIEWS
    ========================================================= */
 const VIEWS = {
+lang() {
+  return `<div class="menu">
+    <h1 class="logo">${bubbleLogo(["WORD", "LAB"])}</h1>
+    <p class="tag">🌼 Choose your game · Elige tu juego 🌼</p>
+    <div class="langs">
+      <button class="mode langcard" data-act="setlang" data-lang="en"><div class="em">🇺🇸</div><h2>English</h2>
+        <p>Build English words with prefixes, suffixes and roots.</p></button>
+      <button class="mode langcard" data-act="setlang" data-lang="es"><div class="em">🇲🇽</div><h2>Español</h2>
+        <p>Forma palabras en español con prefijos, sufijos y raíces.</p></button>
+    </div>
+  </div>`;
+},
+
 menu() {
-  const lt = (w, o) => w.split("").map((ch, i) => `<span class="lt t${(i + o) % 3}" style="--d:${(i + o) * 0.08}s">${ch}</span>`).join("");
   const b = best();
+  const card = (cls, act, em, k, extra) => `<button class="mode ${cls}" ${act}><div class="em">${em}</div><h2>${tx.modes[k][0]}</h2><p>${tx.modes[k][1]}</p><div class="best">${extra}</div></button>`;
   return `<div class="menu">
     <div class="topbar"><span class="pill">${L().icon} ⭐ ${totalStars()} / ${roots().length * 3}</span>
-      <button class="icon" data-act="voice" title="Voice settings">🗣️</button>
-      <button class="icon" data-act="mute" title="Sound">${P.muted ? "🔇" : "🔊"}</button></div>
-    <h1 class="logo">${lt("WORD", 0)}<span class="gap"></span>${lt("LAB", 4)}</h1>
-    <p class="tag">🌼 Far-out word fun! 🌼<br>Snap <b class="c-pre">prefixes</b> and <b class="c-suf">suffixes</b> onto <b class="c-root">root words</b> to build brand-new words!</p>
-    <p class="lvhead">Choose your level</p>
-    <div class="levels">${LV_KEYS.map((k) => { const l = LEVELS[k];
-      return `<button class="lvl ${P.level === k ? "on" : ""}" data-act="level" data-lv="${k}"><b>${l.icon} ${l.name}</b><span>${l.grade}</span></button>`; }).join("")}</div>
-    <p class="lvblurb">${L().blurb}</p>
+      <button class="icon" data-act="chooselang" title="${tx.langBtn}">🌐</button>
+      <button class="icon" data-act="voice" title="${tx.voiceTitle}">🗣️</button>
+      <button class="icon" data-act="mute" title="${tx.sound}">${P.muted ? "🔇" : "🔊"}</button></div>
+    <h1 class="logo">${bubbleLogo(tx.logo)}</h1>
+    <p class="tag">${tx.tag1}<br>${tx.tag2}</p>
+    <p class="lvhead">${tx.chooseLevel}</p>
+    <div class="levels">${LV_KEYS.map((k) => `<button class="lvl ${P.level === k ? "on" : ""}" data-act="level" data-lv="${k}"><b>${LEVELS[k].icon} ${tx.levels[k][0]}</b><span>${tx.levels[k][1]}</span></button>`).join("")}</div>
+    <p class="lvblurb">${tx.levels[P.level][2]}</p>
     <div class="modes">
-      <button class="mode m1" data-act="go" data-to="pick"><div class="em">🔧</div><h2>Word Workshop</h2>
-        <p>Build as many words as you can from one root word.</p><div class="best">⭐ ${totalStars()} stars earned</div></button>
-      <button class="mode m4" data-act="factory"><div class="em">🏭</div><h2>Word Factory</h2>
-        <p>Grab the floating pieces and drop them on the belt before time runs out!</p><div class="best">Best: ${b.factory}</div></button>
-      <button class="mode m5" data-act="match"><div class="em">🧩</div><h2>Match Up</h2>
-        <p>Drag each prefix, suffix and root onto what it means.</p><div class="best">Best: ${b.match}</div></button>
-      <button class="mode m6" data-act="spell"><div class="em">✏️</div><h2>Spell It!</h2>
-        <p>Look, cover, spell, check! Hear a word and spell it letter by letter.</p><div class="best">Best: ${b.spell}</div></button>
-      <button class="mode m2" data-act="quiz"><div class="em">🎯</div><h2>Meaning Quiz</h2>
-        <p>Race the clock! What does the word, prefix or suffix mean?</p><div class="best">Best: ${b.quiz}</div></button>
-      <button class="mode m3" data-act="split"><div class="em">✂️</div><h2>Word Splitter</h2>
-        <p>Cut big words into their prefix, root and suffix.</p><div class="best">Best: ${b.split}</div></button>
+      ${card("m1", 'data-act="go" data-to="pick"', "🔧", "work", tx.starsEarned(totalStars()))}
+      ${card("m4", 'data-act="factory"', "🏭", "factory", `${tx.best}: ${b.factory}`)}
+      ${card("m5", 'data-act="match"', "🧩", "match", `${tx.best}: ${b.match}`)}
+      ${card("m6", 'data-act="spell"', "✏️", "spell", `${tx.best}: ${b.spell}`)}
+      ${card("m2", 'data-act="quiz"', "🎯", "quiz", `${tx.best}: ${b.quiz}`)}
+      ${card("m3", 'data-act="split"', "✂️", "split", `${tx.best}: ${b.split}`)}
     </div>
-    <button class="btn violet guide-btn" data-act="go" data-to="guide">📖 Prefix &amp; Suffix Guide</button>
+    <div class="actions" style="margin-top:22px"><button class="btn violet" data-act="go" data-to="guide">${tx.guideBtn}</button>
+      <button class="btn" data-act="chooselang">${tx.langBtn}</button></div>
   </div>`;
 },
 
 pick() {
-  return `<div class="bar"><button class="back" data-act="go" data-to="menu">←</button><h2>Pick a Root Word ${lvPill()}</h2>
+  return `<div class="bar"><button class="back" data-act="go" data-to="menu">←</button><h2>${tx.pickTitle} ${lvPill()}</h2>
     <span class="pill">⭐ ${totalStars()}</span></div>
-    <p class="picknote">Find at least 3 words to earn a star and unlock the next root. Find them ALL for 3 stars!</p>
+    <p class="picknote">${tx.pickNote}</p>
     <div class="roots">${roots().map((R, i) => {
       const ok = unlocked(i), st = myStars()[R.r] || 0;
       return `<button class="rootcard ${ok ? "" : "locked"}" data-act="${ok ? "work" : "locked"}" data-i="${i}">
-        <div class="w">${ok ? R.r : "🔒"}</div><div class="s">${starsHTML(st)}</div><div class="n">${R.combos.length} words</div></button>`;
+        <div class="w">${ok ? R.r : "🔒"}</div><div class="s">${starsHTML(st)}</div><div class="n">${tx.nWords(R.combos.length)}</div></button>`;
     }).join("")}</div>`;
 },
 
 work() {
   const R = roots()[S.ri], total = R.combos.length, n = S.found.length, st = workStars(n, total);
   const slot = (key, v, kind) => v
-    ? `<div class="slot filled" data-drop="${key}" data-kind="${kind}"><button class="tile ${kind} ${S.popSlot === key ? "pop" : ""}" data-act="unslot" data-k="${key}" data-drag="${kind}" data-v="${v}" data-from="${key}" title="Drag away or tap to remove">${kind === "pre" ? v + "-" : "-" + v}</button></div>`
-    : `<div class="slot ${kind}-slot" data-drop="${key}" data-kind="${kind}">${kind === "pre" ? "prefix" : "suffix"}</div>`;
+    ? `<div class="slot filled" data-drop="${key}" data-kind="${kind}"><button class="tile ${kind} ${S.popSlot === key ? "pop" : ""}" data-act="unslot" data-k="${key}" data-drag="${kind}" data-v="${v}" data-from="${key}" title="${tx.removeTip}">${kind === "pre" ? v + "-" : "-" + v}</button></div>`
+    : `<div class="slot ${kind}-slot" data-drop="${key}" data-kind="${kind}">${kind === "pre" ? tx.prefix : tx.suffix}</div>`;
   const parts = [S.pre && `<span class="c-pre">${S.pre}-</span>`, `<span class="c-root">${R.r}</span>`,
     S.s1 && `<span class="c-suf">-${S.s1}</span>`, S.s2 && `<span class="c-suf">-${S.s2}</span>`].filter(Boolean);
   S.popSlot = null;
-  return `<div class="bar"><button class="back" data-act="go" data-to="pick">←</button><h2>Word Workshop ${lvPill()}</h2>
-      <span class="pill">Score ${S.score}</span></div>
+  return `<div class="bar"><button class="back" data-act="go" data-to="pick">←</button><h2>${tx.modes.work[0]} ${lvPill()}</h2>
+      ${enBtn()}<span class="pill">${tx.score} ${S.score}</span></div>
     <div class="owl ${S.mood}"><div class="owl-face">🦉</div><div class="bubble">${S.bubble}</div></div>
     <div class="bench ${S.shake ? "shake" : ""}" id="bench">
       ${slot("pre", S.pre, "pre")}<span class="plus">+</span>
@@ -1022,97 +1684,97 @@ work() {
     </div>
     <div class="preview">${parts.length > 1 ? parts.join(" + ") : "&nbsp;"}</div>
     <div class="actions">
-      <button class="btn go" data-act="build">🔨 Build it!</button>
-      <button class="btn" data-act="clear">🧽 Clear</button>
-      <button class="btn" data-act="hint" ${S.hints ? "" : "disabled"}>💡 Hint (${S.hints})</button>
+      <button class="btn go" data-act="build">${tx.build}</button>
+      <button class="btn" data-act="clear">${tx.clear}</button>
+      <button class="btn" data-act="hint" ${S.hints ? "" : "disabled"}>${tx.hint} (${S.hints})</button>
     </div>
     <div class="trays">
-      <div class="tray p"><h3>Prefixes <small>go in front</small></h3><div class="tiles">
+      <div class="tray p"><h3>${tx.prefixes} <small>${tx.goFront}</small></h3><div class="tiles">
         ${S.tp.map((p) => `<button class="tile pre ${S.pre === p ? "used" : ""}" data-act="addpre" data-drag="pre" data-v="${p}">${p}-</button>`).join("")}</div></div>
-      <div class="tray s"><h3>Suffixes <small>go at the end</small></h3><div class="tiles">
+      <div class="tray s"><h3>${tx.suffixes} <small>${tx.goEnd}</small></h3><div class="tiles">
         ${S.ts.map((s) => `<button class="tile suf ${S.s1 === s || S.s2 === s ? "used" : ""}" data-act="addsuf" data-drag="suf" data-v="${s}">-${s}</button>`).join("")}</div></div>
     </div>
     <div class="progress"><div class="stars">${starsHTML(st)}</div>
       <div class="meter"><i style="width:${(n / total) * 100}%"></i></div>
-      <span class="count">${n} / ${total} words</span>
-      ${n >= 3 && S.ri < roots().length - 1 ? `<button class="btn go small" data-act="nextroot">Next root →</button>` : ""}</div>
+      <span class="count">${tx.wordsCount(n, total)}</span>
+      ${n >= 3 && S.ri < roots().length - 1 ? `<button class="btn go small" data-act="nextroot">${tx.nextRoot}</button>` : ""}</div>
     <div class="found">${R.combos.map((c, i) => S.found.includes(i)
       ? `<div class="wcard ${S.flash === i ? "new" : ""}"><div class="word">${c.word}</div><div class="parts">${breakdown(c)}</div>
-          ${c.meaning ? `<div class="mean">${c.meaning}</div>` : ""}${spellTip(c) ? `<div class="tip">${spellTip(c)}</div>` : ""}</div>`
+          ${c.meaning ? `<div class="mean">${mean(c)}</div>` : ""}${spellTip(c) ? `<div class="tip">${spellTip(c)}</div>` : ""}</div>`
       : `<div class="wcard blank"><div class="boxes">${"<i></i>".repeat(c.word.length)}</div>
           ${S.hinted.includes(i) ? `<div class="mean">💡 ${hintText(c)}</div>` : ""}</div>`).join("")}</div>
-    ${S.bonus.length ? `<div class="bonus">🌟 Bonus words: <b>${S.bonus.join(", ")}</b></div>` : ""}`;
+    ${S.bonus.length ? `<div class="bonus">${tx.bonusWords} <b>${S.bonus.join(", ")}</b></div>` : ""}`;
 },
 
 factory() {
   if (!S.target) return "";
   const c = S.target;
-  return `<div class="bar"><button class="back" data-act="go" data-to="menu">←</button><h2>Word Factory ${lvPill()}</h2>
-      ${S.streak > 1 ? `<span class="pill streak">🔥 ${S.streak}</span>` : ""}<span class="pill" id="fscore">Score ${S.score}</span></div>
-    <div class="ftop"><div class="timer"><i></i></div><span class="pill" id="ftime">⏱️</span><span class="pill" id="fmade">🏭 ${S.made} built</span></div>
-    <div class="card ftarget"><div class="ask">Build a word that means…</div><div class="fmean">“${c.meaning}”</div>
-      <div class="fmsg" id="fmsg">${S.msg || "Grab the floating pieces and drop them on the belt <b>in order</b>."}</div></div>
+  return `<div class="bar"><button class="back" data-act="go" data-to="menu">←</button><h2>${tx.modes.factory[0]} ${lvPill()}</h2>
+      ${S.streak > 1 ? `<span class="pill streak">🔥 ${S.streak}</span>` : ""}${enBtn()}<span class="pill" id="fscore">${tx.score} ${S.score}</span></div>
+    <div class="ftop"><div class="timer"><i></i></div><span class="pill" id="ftime">⏱️</span><span class="pill" id="fmade">${tx.built(S.made)}</span></div>
+    <div class="card ftarget"><div class="ask">${tx.factoryAsk}</div><div class="fmean">“${c.meaning}”${enSpan(c.en)}</div>
+      <div class="fmsg" id="fmsg">${S.msg || tx.factoryHelp}</div></div>
     <div class="arena" id="arena">
       ${S.pieces.map((p) => `<button class="tile ${p.type} fpiece" data-act="fsend" data-id="${p.id}">${fmtPiece(p)}</button>`).join("")}
       <div class="belt" id="belt">${beltHTML()}</div>
     </div>
-    <div class="actions" style="margin-top:14px"><button class="btn" data-act="fskip">⏭ Skip (−3 sec)</button></div>`;
-},
-
-spell() {
-  const c = S.list[S.i], w = c.word, cfg = SCFG[P.level], look = S.phase === "look", done = S.phase === "done";
-  const steps = (cfg.look ? ["👀 Look", "🙈 Cover", "✏️ Spell", "✔️ Check"] : ["👂 Listen", "✏️ Spell", "✔️ Check"]);
-  const stepOn = look ? 0 : done ? steps.length - 1 : steps.length - 2;
-  const cur = S.typed.indexOf("");
-  const say = speechOK ? `<button class="btn small" data-act="say">🔊 Hear it</button><button class="btn small" data-act="sayslow">🐢 Slowly</button><button class="btn small" data-act="sayparts">🧩 In parts</button><button class="btn small" data-act="voice" title="Voice settings">🗣️ Voice</button>` : "";
-  let keys = "";
-  if (S.phase === "spell") {
-    keys = cfg.keys === "scramble"
-      ? `<div class="skrow">${S.keys.map((k, i) => `<button class="skey scr ${k.used ? "used" : ""}" data-act="skey" data-ki="${i}" ${k.used ? "disabled" : ""}>${k.ch}</button>`).join("")}</div>`
-      : ["qwertyuiop", "asdfghjkl", "zxcvbnm"].map((r) => `<div class="skrow">${[...r].map((ch) => `<button class="skey" data-act="skey" data-ch="${ch}">${ch}</button>`).join("")}</div>`).join("");
-    keys = `<div class="skeys">${keys}<div class="skrow"><button class="skey wide" data-act="sback">⌫ Back</button>
-      <button class="skey wide" data-act="shint" ${S.hintsLeft ? "" : "disabled"}>💡 Hint (${S.hintsLeft})</button>
-      <button class="btn go small" data-act="scheckw">✔️ Check</button></div></div>`;
-  }
-  return `<div class="bar"><button class="back" data-act="go" data-to="menu">←</button>
-      <h2>Spell It! ${lvPill()} <small style="font-size:18px;color:var(--muted)">${S.i + 1} / ${S.list.length}</small></h2>
-      <span class="pill">Score ${S.score}</span></div>
-    <div class="owl ${S.mood}"><div class="owl-face">🦉</div><div class="bubble">${S.bubble}</div></div>
-    <div class="card spellcard ${S.shake ? "shake" : ""}" id="spellcard">
-      <div class="sstep">${steps.map((t, i) => `<span class="${i === stepOn ? "on" : ""}">${t}</span>`).join("")}</div>
-      <div class="smean">It means: <b>“${c.meaning}”</b></div>
-      ${look || done ? `<div class="sword ${done ? "" : ""}">${colorWord(c)}</div>
-          <div class="smean" style="font-size:19px">${breakdown(c)}</div>` : ""}
-      ${!look ? `<div class="sboxes">${[...w].map((ch, k) => `<span class="sbox ${S.marks[k] || ""} ${!done && k === cur ? "cur" : ""}">${S.typed[k] || ""}</span>`).join("")}</div>` : ""}
-      <div class="shint">${S.hintText || ""}</div>
-      <div class="actions" style="margin:10px 0 0">${say}
-        ${look ? `<button class="btn go" data-act="shide">🙈 Hide it, I'm ready!</button>` : ""}
-        ${done ? `<button class="btn go" data-act="snextw">${S.i + 1 < S.list.length ? "Next word →" : "See results 🏁"}</button>` : ""}</div>
-      ${keys}
-    </div>`;
+    <div class="actions" style="margin-top:14px"><button class="btn" data-act="fskip">${tx.skip}</button></div>`;
 },
 
 match() {
   const B = S.board, fk = S.flashK, sk = S.shakeK; S.flashK = S.shakeK = null;
   const secs = Math.floor((performance.now() - S.t0) / 1000);
-  return `<div class="bar"><button class="back" data-act="go" data-to="menu">←</button><h2>Match Up ${lvPill()}</h2>
-      ${S.streak > 1 ? `<span class="pill streak">🔥 ${S.streak}</span>` : ""}<span class="pill" id="mtime">⏱️ ${secs}s</span><span class="pill">Score ${S.score}</span></div>
-    <div class="mhead"><span class="mround m-${B.type}">${BOARD_NAME[B.type]}</span><span class="mcount">Board ${S.bi + 1} of ${S.boards.length}</span></div>
+  return `<div class="bar"><button class="back" data-act="go" data-to="menu">←</button><h2>${tx.modes.match[0]} ${lvPill()}</h2>
+      ${S.streak > 1 ? `<span class="pill streak">🔥 ${S.streak}</span>` : ""}${enBtn()}<span class="pill" id="mtime">⏱️ ${secs}s</span><span class="pill">${tx.score} ${S.score}</span></div>
+    <div class="mhead"><span class="mround m-${B.type}">${tx.boardNames[B.type]}</span><span class="mcount">${tx.boardOf(S.bi + 1, S.boards.length)}</span></div>
     <div class="owl ${S.mood}"><div class="owl-face">🦉</div><div class="bubble">${S.bubble}</div></div>
     <div class="mgrid">
-      <div class="mcol"><h3>Word parts</h3>${B.parts.map((it) => { const k = mKey(it), done = B.matched.includes(k);
+      <div class="mcol"><h3>${tx.wordParts}</h3>${B.parts.map((it) => { const k = mKey(it), done = B.matched.includes(k);
         return `<button class="tile ${it.t} mpart ${done ? "done" : ""} ${S.sel === k ? "sel" : ""}" data-act="mpick" data-k="${k}" ${done ? "disabled" : ""}>${mLabel(it)}</button>`; }).join("")}</div>
-      <div class="mcol"><h3>Meanings</h3>${B.cards.map((it) => { const k = mKey(it), done = B.matched.includes(k);
+      <div class="mcol"><h3>${tx.meanings}</h3>${B.cards.map((it) => { const k = mKey(it), done = B.matched.includes(k);
         return `<button class="mcard ${done ? "done" : ""} ${S.selCard === k ? "sel" : ""} ${fk === k ? "pop" : ""} ${sk === k ? "shake" : ""}" data-act="mcard" data-k="${k}" ${done ? "disabled" : ""}>
-          ${done ? `<span class="tile ${it.t}">${mLabel(it)}</span>` : ""}<span>${it.m}</span>${done ? `<span class="mex">like <b>${it.ex}</b></span>` : ""}</button>`; }).join("")}</div>
+          ${done ? `<span class="tile ${it.t}">${mLabel(it)}</span>` : ""}<span>${it.m}${enSpan(it.en)}</span>${done ? `<span class="mex">${tx.like} <b>${it.ex}</b></span>` : ""}</button>`; }).join("")}</div>
+    </div>`;
+},
+
+spell() {
+  const c = S.list[S.i], w = c.word, cfg = SCFG[P.level], look = S.phase === "look", done = S.phase === "done";
+  const steps = cfg.look ? [tx.steps.look, tx.steps.cover, tx.steps.spell, tx.steps.check] : [tx.steps.listen, tx.steps.spell, tx.steps.check];
+  const stepOn = look ? 0 : done ? steps.length - 1 : steps.length - 2;
+  const cur = S.typed.indexOf("");
+  const say = speechOK ? `<button class="btn small" data-act="say">${tx.hear}</button><button class="btn small" data-act="sayslow">${tx.slowly}</button><button class="btn small" data-act="sayparts">${tx.inParts}</button><button class="btn small" data-act="voice">${tx.voiceBtn}</button>` : "";
+  let keys = "";
+  if (S.phase === "spell") {
+    const rows = ES ? ["qwertyuiop", "asdfghjklñ", "zxcvbnm", "áéíóúü"] : ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+    keys = cfg.keys === "scramble"
+      ? `<div class="skrow wrap">${S.keys.map((k, i) => `<button class="skey scr ${k.used ? "used" : ""}" data-act="skey" data-ki="${i}" ${k.used ? "disabled" : ""}>${k.ch}</button>`).join("")}</div>`
+      : rows.map((r) => `<div class="skrow">${[...r].map((ch) => `<button class="skey" data-act="skey" data-ch="${ch}">${ch}</button>`).join("")}</div>`).join("");
+    keys = `<div class="skeys">${keys}<div class="skrow tools"><button class="skey wide" data-act="sback">${tx.back}</button>
+      <button class="skey wide" data-act="shint" ${S.hintsLeft ? "" : "disabled"}>${tx.hint} (${S.hintsLeft})</button>
+      <button class="btn go small" data-act="scheckw">${tx.check}</button></div></div>`;
+  }
+  return `<div class="bar"><button class="back" data-act="go" data-to="menu">←</button>
+      <h2>${tx.modes.spell[0]} ${lvPill()} <small>${S.i + 1} / ${S.list.length}</small></h2>
+      ${enBtn()}<span class="pill">${tx.score} ${S.score}</span></div>
+    <div class="owl ${S.mood}"><div class="owl-face">🦉</div><div class="bubble">${S.bubble}</div></div>
+    <div class="card spellcard ${S.shake ? "shake" : ""}" id="spellcard">
+      <div class="sstep">${steps.map((t, i) => `<span class="${i === stepOn ? "on" : ""}">${t}</span>`).join("")}</div>
+      <div class="smean">${tx.itMeans} <b>“${c.meaning}”</b>${enSpan(c.en)}</div>
+      ${look || done ? `<div class="sword">${colorWord(c)}</div><div class="smean" style="font-size:19px">${breakdown(c)}</div>` : ""}
+      ${!look ? `<div class="sboxes" style="--n:${w.length}">${[...w].map((ch, k) => `<span class="sbox ${S.marks[k] || ""} ${!done && k === cur ? "cur" : ""}">${S.typed[k] || ""}</span>`).join("")}</div>` : ""}
+      <div class="shint">${S.hintText || ""}</div>
+      <div class="actions" style="margin:10px 0 0">${say}
+        ${look ? `<button class="btn go" data-act="shide">${tx.hideIt}</button>` : ""}
+        ${done ? `<button class="btn go" data-act="snextw">${S.i + 1 < S.list.length ? tx.nextWord : tx.seeResults}</button>` : ""}</div>
+      ${keys}
     </div>`;
 },
 
 quiz() {
   const q = S.qs[S.i], done = S.picked !== null;
   return `<div class="bar"><button class="back" data-act="go" data-to="menu">←</button>
-      <h2>Meaning Quiz ${lvPill()} <small style="font-size:18px;color:var(--muted)">${S.i + 1} / ${S.qs.length}</small></h2>
-      ${S.streak > 1 ? `<span class="pill streak">🔥 ${S.streak}</span>` : ""}<span class="pill">Score ${S.score}</span></div>
+      <h2>${tx.modes.quiz[0]} ${lvPill()} <small>${S.i + 1} / ${S.qs.length}</small></h2>
+      ${S.streak > 1 ? `<span class="pill streak">🔥 ${S.streak}</span>` : ""}${enBtn()}<span class="pill">${tx.score} ${S.score}</span></div>
     <div class="timer"><i style="width:${done ? 0 : 100}%"></i></div>
     <div class="card qcard ${S.shake ? "shake" : ""}">
       <div class="qtype">${q.kind}</div><div class="qtext">${q.prompt}</div>
@@ -1122,9 +1784,9 @@ quiz() {
       if (done) cls = o.correct ? "right" : i === S.picked ? "wrong" : "dim";
       return `<button class="opt ${cls}" data-act="answer" data-i="${i}" ${done ? "disabled" : ""}>${o.label}</button>`;
     }).join("")}</div>
-    ${done ? `<div class="explain"><div class="big">${S.fb.correct ? `✅ ${pick(CHEERS)} <span style="color:var(--good)">+${S.fb.pts}</span>` : S.picked < 0 ? "⏰ Time's up!" : "❌ Not quite!"}</div>
+    ${done ? `<div class="explain"><div class="big">${S.fb.correct ? `✅ ${pick(tx.cheers)} <span style="color:var(--good)">+${S.fb.pts}</span>` : S.picked < 0 ? tx.timeUp : tx.notQuite}</div>
       <div>${q.explain}</div>
-      <div style="margin-top:16px"><button class="btn go" data-act="qnext">${S.i + 1 < S.qs.length ? "Next →" : "See results 🏁"}</button></div></div>` : ""}`;
+      <div style="margin-top:16px"><button class="btn go" data-act="qnext">${S.i + 1 < S.qs.length ? tx.next : tx.seeResults}</button></div></div>` : ""}`;
 },
 
 split() {
@@ -1133,54 +1795,51 @@ split() {
   let row = "";
   for (let k = 0; k < w.length; k++) {
     row += `<span class="let ${S.solved ? partType(c, owner[k]) : ""}">${w[k]}</span>`;
-    if (k < w.length - 1) row += `<button class="cut ${S.cuts.includes(k + 1) ? "on" : ""}" data-act="cut" data-i="${k + 1}" ${S.solved ? "disabled" : ""} aria-label="cut here"></button>`;
+    if (k < w.length - 1) row += `<button class="cut ${S.cuts.includes(k + 1) ? "on" : ""}" data-act="cut" data-i="${k + 1}" ${S.solved ? "disabled" : ""} aria-label="${tx.cutHere}"></button>`;
   }
   return `<div class="bar"><button class="back" data-act="go" data-to="menu">←</button>
-      <h2>Word Splitter ${lvPill()} <small style="font-size:18px;color:var(--muted)">${S.i + 1} / ${S.list.length}</small></h2>
-      <span class="pill">Score ${S.score}</span></div>
+      <h2>${tx.modes.split[0]} ${lvPill()} <small>${S.i + 1} / ${S.list.length}</small></h2>
+      ${enBtn()}<span class="pill">${tx.score} ${S.score}</span></div>
     <div class="owl ${S.mood}"><div class="owl-face">🦉</div><div class="bubble">${S.bubble}</div></div>
     <div class="card ${S.shake ? "shake" : ""}" id="splitcard" style="position:relative">
-      <div class="splitword">${row}</div>
-      <div class="legend"><span><i style="background:var(--pre)"></i>prefix</span><span><i style="background:var(--root)"></i>root</span><span><i style="background:var(--suf)"></i>suffix</span></div>
+      <div class="splitword" style="--n:${w.length}">${row}</div>
+      <div class="legend"><span><i style="background:var(--pre)"></i>${tx.prefix}</span><span><i style="background:var(--root)"></i>${tx.root}</span><span><i style="background:var(--suf)"></i>${tx.suffix}</span></div>
       ${S.solved ? `<div class="segs">${c.parts.map((p, i) => {
-        const t = partType(c, i), m = t === "pre" ? PREFIX[p].m : t === "suf" ? SUFFIX[p].m : "root word";
+        const t = partType(c, i), m = t === "pre" ? affM(PREFIX, p) : t === "suf" ? affM(SUFFIX, p) : tx.rootWord;
         return `<div class="seg ${t} pop" style="animation-delay:${i * 0.12}s"><b>${label(c, i)}</b><span>${m}</span></div>`;
-      }).join("")}</div>${c.meaning ? `<p style="text-align:center;font-size:22px;margin:16px 0 0"><b>${c.word}</b> means “${c.meaning}”</p>` : ""}` : ""}
+      }).join("")}</div>${c.meaning ? `<p class="smeanline">${tx.wordMeans(c.word, c.meaning)}${enSpan(c.en)}</p>` : ""}` : ""}
     </div>
     <div class="actions" style="margin-top:18px">
-      ${S.solved ? `<button class="btn go" data-act="snext">${S.i + 1 < S.list.length ? "Next word →" : "See results 🏁"}</button>`
-        : `<button class="btn go" data-act="scheck">✔️ Check</button><button class="btn" data-act="sclear">Reset cuts</button>`}
+      ${S.solved ? `<button class="btn go" data-act="snext">${S.i + 1 < S.list.length ? tx.nextWord : tx.seeResults}</button>`
+        : `<button class="btn go" data-act="scheck">${tx.check}</button><button class="btn" data-act="sclear">${tx.resetCuts}</button>`}
     </div>`;
 },
 
 results() {
   return `<div class="card results">
-    <h2>${S.stars === 3 ? "Word Champion! 🏆" : S.stars === 2 ? "Great job! 🎉" : S.stars === 1 ? "Nice work! 👍" : "Good try! 💪"}</h2>
+    <h2>${tx.res[S.stars]}</h2>
     <div style="margin-top:8px">${lvPill()}</div>
     <div class="bigstars">${[0, 1, 2].map((i) => `<span class="${i < S.stars ? "" : "star-off"}" style="animation-delay:${0.2 + i * 0.25}s">⭐</span>`).join("")}</div>
-    <div class="score">Score: ${S.score}</div>
-    <p style="font-size:20px;color:var(--muted)">${S.line}${S.newBest ? "<br><b style='color:var(--violet)'>🎊 New best score!</b>" : ""}</p>
-    <div class="rbtns"><button class="btn go" data-act="${S.again}">Play again</button><button class="btn" data-act="go" data-to="menu">Menu</button></div>
+    <div class="score">${tx.scoreIs(S.score)}</div>
+    <p style="font-size:20px;color:var(--muted)">${S.line}${S.newBest ? `<br><b style='color:var(--violet)'>${tx.newBest}</b>` : ""}</p>
+    <div class="rbtns"><button class="btn go" data-act="${S.again}">${tx.playAgain}</button><button class="btn" data-act="go" data-to="menu">${tx.menu}</button></div>
   </div>`;
 },
 
 guide() {
   const ex = (aff, isPre) => ALL.filter((c) => (isPre ? c.pre : c.suf).includes(aff) && c.meaning).slice(0, 3).map((c) => c.word).join(", ");
-  return `<div class="bar"><button class="back" data-act="go" data-to="menu">←</button><h2>Prefix &amp; Suffix Guide</h2></div>
-    <div class="card" style="margin-bottom:18px;font-size:20px">A <b class="c-root">root word</b> is the main part of a word.
-      A <b class="c-pre">prefix</b> goes in <b>front</b> of the root and a <b class="c-suf">suffix</b> goes at the <b>end</b>.
-      Each one changes what the word means!<br><br>
-      <span class="c-pre">un-</span> + <span class="c-root">kind</span> + <span class="c-suf">-ness</span> = <b>unkindness</b> (being mean)</div>
+  return `<div class="bar"><button class="back" data-act="go" data-to="menu">←</button><h2>${tx.guideTitle}</h2>${enBtn()}</div>
+    <div class="card" style="margin-bottom:18px;font-size:20px">${tx.guideIntro}</div>
     <div class="gcols">
-      <div class="card"><h3 class="c-pre">Prefixes</h3>${Object.entries(PREFIX).map(([k, v]) =>
-        `<div class="gitem"><span class="tile pre">${k}-</span><div><div class="gm">${v.m}</div><div class="ge">${ex(k, true)}</div></div></div>`).join("")}</div>
-      <div class="card"><h3 class="c-suf">Suffixes</h3>${Object.entries(SUFFIX).map(([k, v]) =>
-        `<div class="gitem"><span class="tile suf">-${k}</span><div><div class="gm">${v.m}</div><div class="ge">${ex(k, false)}</div></div></div>`).join("")}</div>
+      <div class="card"><h3 class="c-pre">${tx.prefixes}</h3>${Object.entries(PREFIX).map(([k, v]) =>
+        `<div class="gitem"><span class="tile pre">${k}-</span><div><div class="gm">${v.m}${enSpan(v.en)}</div><div class="ge">${ex(k, true)}</div></div></div>`).join("")}</div>
+      <div class="card"><h3 class="c-suf">${tx.suffixes}</h3>${Object.entries(SUFFIX).map(([k, v]) =>
+        `<div class="gitem"><span class="tile suf">-${k}</span><div><div class="gm">${v.m}${enSpan(v.en)}</div><div class="ge">${ex(k, false)}</div></div></div>`).join("")}</div>
     </div>
-    <div class="card" style="margin-top:18px"><h3 class="c-root" style="margin:0 0 6px;font-size:24px">Roots from Latin &amp; Greek</h3>
-      <p style="margin:0 0 8px;color:var(--muted);font-size:17px">Many English words are built on these old roots. You'll find them in Match Up.</p>
+    <div class="card" style="margin-top:18px"><h3 class="c-root" style="margin:0 0 6px;font-size:24px">${tx.rootsTitle}</h3>
+      <p style="margin:0 0 8px;color:var(--muted);font-size:17px">${tx.rootsNote}</p>
       <div class="gcols">${MITEMS.filter((it) => it.t === "root").map((it) =>
-        `<div class="gitem"><span class="tile root">${it.v}</span><div><div class="gm">${it.m}</div><div class="ge">${it.ex}</div></div></div>`).join("")}</div></div>`;
+        `<div class="gitem"><span class="tile root">${it.v}</span><div><div class="gm">${it.m}${enSpan(it.en)}</div><div class="ge">${it.ex}</div></div></div>`).join("")}</div></div>`;
 },
 };
 
@@ -1189,68 +1848,65 @@ guide() {
    ========================================================= */
 const workStars = (n, total) => (n >= total ? 3 : n >= Math.ceil(total * 0.6) ? 2 : n >= 3 ? 1 : 0);
 function hintText(c) {
-  if (c.meaning) return `a word that means “${c.meaning}”`;
-  return c.suf.length ? `a word that ends with -${c.suf[c.suf.length - 1]}` : `a word that starts with ${c.pre[0]}-`;
+  if (c.meaning) return tx.hintMeans(mean(c));
+  return c.suf.length ? tx.hintEnds(c.suf[c.suf.length - 1]) : tx.hintStarts(c.pre[0]);
 }
 function startWork(i) {
   const R = roots()[i];
   const pres = new Set(R.pres), sufs = new Set(R.sufs);
   R.decoys.forEach((x) => (PREFIX[x] ? pres : sufs).add(x));
-  if (L().extraDecoys) {   // Hard: a couple of extra tiles that never make a word with this root
+  if (L().extraDecoys) {
     const fullAff = new Set(R.full.combos.flatMap((c) => [...c.pre, ...c.suf]));
     const extra = shuffle([...Object.keys(PREFIX), ...Object.keys(SUFFIX)].filter((a) => !fullAff.has(a) && !pres.has(a) && !sufs.has(a)));
     extra.slice(0, L().extraDecoys).forEach((x) => (PREFIX[x] ? pres : sufs).add(x));
   }
   go("work", { ri: i, pre: null, s1: null, s2: null, found: [], hinted: [], bonus: [], hints: L().hints, score: 0, mood: "",
-    tp: shuffle([...pres]), ts: shuffle([...sufs]),
-    bubble: `Our root word is <b class="c-root">${R.r}</b>. <b>Drag</b> tiles onto the bench (or tap them), then hit <b>Build it!</b> There are <b>${R.combos.length}</b> words hiding here.` });
+    tp: shuffle([...pres]), ts: shuffle([...sufs]), bubble: tx.workIntro(R.r, R.combos.length) });
 }
 function build() {
   const R = roots()[S.ri];
   const parts = [S.pre, R.r, S.s1, S.s2].filter(Boolean);
-  if (parts.length === 1) { S.bubble = "Snap on a prefix or a suffix first!"; S.mood = "sad"; S.shake = true; sfx.bad(); return render(); }
+  if (parts.length === 1) { S.bubble = tx.snapFirst; S.mood = "sad"; S.shake = true; sfx.bad(); return render(); }
   const key = parts.join("+");
   const idx = R.map.get(key);
   if (idx === undefined) {
     const fi = R.full.map.get(key);
-    if (fi !== undefined) {   // a real word that just isn't on this level's list
+    if (fi !== undefined) {
       const c = R.full.combos[fi];
-      if (S.bonus.includes(c.word)) { S.bubble = `You already found the bonus word <b>${c.word}</b>!`; sfx.tap(); return render(); }
+      if (S.bonus.includes(c.word)) { S.bubble = tx.bonusAgain(c.word); sfx.tap(); return render(); }
       S.bonus.push(c.word); S.score += 30; S.pre = S.s1 = S.s2 = null; S.mood = "happy";
-      S.bubble = `🌟 Bonus word! <b>${c.word}</b> isn't on this level's list, but it IS a real word! +30`;
+      S.bubble = tx.bonus(c.word);
       render(); sfx.good(); confettiAt(document.getElementById("bench"), 40); return;
     }
-    S.bubble = pick(OOPS); S.mood = "sad"; S.shake = true; sfx.bad(); return render();
+    S.bubble = pick(tx.oops); S.mood = "sad"; S.shake = true; sfx.bad(); return render();
   }
   const c = R.combos[idx];
-  if (S.found.includes(idx)) { S.bubble = `You already built <b>${c.word}</b>! Try a new mix.`; S.mood = ""; sfx.tap(); return render(); }
+  if (S.found.includes(idx)) { S.bubble = tx.already(c.word); S.mood = ""; sfx.tap(); return render(); }
   S.found.push(idx); S.flash = idx;
   const pts = parts.length * 25; S.score += pts;
   S.pre = S.s1 = S.s2 = null;
   const total = R.combos.length, st = workStars(S.found.length, total);
   if (st > (myStars()[R.r] || 0)) { myStars()[R.r] = st; save(); }
   const tip = spellTip(c);
-  if (S.found.length === total) {
-    S.bubble = `🎉 You found ALL ${total} words! You're a word wizard!`; S.mood = "happy";
-  } else if (S.found.length === 3) {
-    S.bubble = `⭐ <b>${c.word}</b>! That's 3 words, so you earned a star and unlocked the next root! Keep going for more stars.`; S.mood = "happy";
-  } else {
-    S.bubble = `${pick(CHEERS)} <b>${c.word}</b>${c.meaning ? ` means “${c.meaning}”.` : "!"}${tip ? " " + tip : ""}`; S.mood = "happy";
-  }
+  S.mood = "happy";
+  if (S.found.length === total) S.bubble = tx.allFound(total);
+  else if (S.found.length === 3) S.bubble = tx.threeStar(c.word);
+  else S.bubble = `${pick(tx.cheers)} <b>${c.word}</b>${c.meaning ? tx.means(mean(c)) : "!"}${tip ? " " + tip : ""}`;
   render();
   const bench = document.getElementById("bench");
   floater(bench, "+" + pts);
   if (S.found.length === total) { sfx.win(); confetti(innerWidth / 2, innerHeight / 3, 160); }
   else { sfx.good(); confettiAt(bench, 50); }
+  sayWordQuick(c.word);
 }
 function useHint() {
   const R = roots()[S.ri];
   const left = R.combos.map((c, i) => i).filter((i) => !S.found.includes(i) && !S.hinted.includes(i));
-  if (!left.length || !S.hints) { S.bubble = "No more hints right now. You can do it!"; return render(); }
+  if (!left.length || !S.hints) { S.bubble = tx.noHints; return render(); }
   const withMeaning = left.filter((i) => R.combos[i].meaning);
   const i = pick(withMeaning.length ? withMeaning : left);
   S.hints--; S.hinted.push(i); S.mood = "";
-  S.bubble = `💡 Try to build ${hintText(R.combos[i])}.`;
+  S.bubble = tx.tryBuild(hintText(R.combos[i]));
   sfx.tap(); render();
 }
 
@@ -1265,9 +1921,10 @@ const FCFG = {
 const fmtPiece = (p) => (p.type === "pre" ? p.val + "-" : p.type === "suf" ? "-" + p.val : p.val);
 const pieceEl = (id) => document.querySelector(`.fpiece[data-id="${id}"]`);
 const moveEl = (p) => { const el = pieceEl(p.id); if (el) el.style.transform = `translate(${p.x}px,${p.y}px)`; };
+function beltSpace() { const b = document.getElementById("belt"); return b ? b.offsetHeight + 24 : 124; }
 function arenaBox() {
   const a = document.getElementById("arena");
-  return a ? { w: a.clientWidth, h: a.clientHeight - 124, full: a.clientHeight } : { w: 600, h: 300, full: 424 };
+  return a ? { w: a.clientWidth, h: a.clientHeight - beltSpace(), full: a.clientHeight } : { w: 600, h: 300, full: 424 };
 }
 function startFactory() {
   go("factory", { score: 0, made: 0, streak: 0, pieces: [], belt: [], target: null, lock: false, recent: [], msg: "" });
@@ -1286,19 +1943,19 @@ function newTarget(msg = "") {
   const lvlAff = new Set(roots().flatMap((R) => [...R.pres, ...R.sufs]));
   const affPool = shuffle([...Object.keys(PREFIX).map((a) => ({ val: a, type: "pre" })), ...Object.keys(SUFFIX).map((a) => ({ val: a, type: "suf" }))])
     .filter((x) => !used.has(x.val))
-    .sort((a, b) => lvlAff.has(b.val) - lvlAff.has(a.val));   // level-appropriate decoys first
-  pieces.push(...affPool.slice(0, cfg.decoys));
+    .sort((a, b) => lvlAff.has(b.val) - lvlAff.has(a.val));
+  const nDecoys = narrow() ? Math.max(2, cfg.decoys - 1) : cfg.decoys;
+  pieces.push(...affPool.slice(0, nDecoys));
   pieces.push(...shuffle(roots().map((R) => R.r).filter((r) => r !== c.root)).slice(0, cfg.roots).map((r) => ({ val: r, type: "root" })));
   S.pieces = shuffle(pieces).map((p, i) => ({ ...p, id: i, x: 0, y: 0, vx: 0, vy: 0, w: 80, h: 56, belt: false }));
   S.belt = []; S.lock = false; S.msg = msg; fdrag = null;
   render(); placePieces();
 }
 function placePieces() {
-  const A = arenaBox(), sp = FCFG[P.level].speed;
+  const A = arenaBox(), sp = FCFG[P.level].speed * (narrow() ? 0.75 : 1);
   S.pieces.forEach((p, i) => {
     const el = pieceEl(p.id); if (!el) return;
     p.w = el.offsetWidth; p.h = el.offsetHeight;
-    // spread pieces across columns so they don't start in a pile
     const cols = Math.ceil(S.pieces.length / 2), col = i % cols, row = Math.floor(i / cols);
     const cw = Math.max(1, A.w / cols);
     p.x = Math.min(A.w - p.w, Math.max(0, col * cw + Math.random() * Math.max(1, cw - p.w)));
@@ -1307,9 +1964,10 @@ function placePieces() {
     moveEl(p);
   });
 }
+function clampPiece(p, A) { p.x = Math.max(0, Math.min(A.w - p.w, p.x)); p.y = Math.max(0, Math.min(A.h - p.h, p.y)); }
 function fLoop(now) {
   if (S.screen !== "factory") return;
-  const cfg = FCFG[P.level];
+  const cfg = FCFG[P.level], cruise = cfg.speed * (narrow() ? 0.75 : 1);
   const dt = Math.min(0.05, (now - S.last) / 1000); S.last = now;
   const A = arenaBox();
   for (const p of S.pieces) {
@@ -1319,9 +1977,8 @@ function fLoop(now) {
     if (p.x > A.w - p.w) { p.x = A.w - p.w; p.vx = -Math.abs(p.vx); }
     if (p.y < 0) { p.y = 0; p.vy = Math.abs(p.vy); }
     if (p.y > A.h - p.h) { p.y = A.h - p.h; p.vy = -Math.abs(p.vy); }
-    const v = Math.hypot(p.vx, p.vy) || 1, k = 1 + (cfg.speed / v - 1) * Math.min(1, dt * 1.5);   // thrown pieces ease back to cruising speed
+    const v = Math.hypot(p.vx, p.vy) || 1, k = 1 + (cruise / v - 1) * Math.min(1, dt * 1.5);
     p.vx *= k; p.vy *= k;
-    moveEl(p);
   }
   // pieces bump off each other so one can never hide underneath another
   const free = S.pieces.filter((p) => !p.belt && !(fdrag && fdrag.id === p.id && fdrag.on));
@@ -1332,8 +1989,8 @@ function fLoop(now) {
     if (ox <= 0 || oy <= 0) continue;
     if (ox < oy) { const s = a.x < b.x ? -1 : 1; a.x += (s * ox) / 2; b.x -= (s * ox) / 2; if ((a.vx - b.vx) * s < 0) [a.vx, b.vx] = [b.vx, a.vx]; }
     else { const s = a.y < b.y ? -1 : 1; a.y += (s * oy) / 2; b.y -= (s * oy) / 2; if ((a.vy - b.vy) * s < 0) [a.vy, b.vy] = [b.vy, a.vy]; }
-    moveEl(a); moveEl(b);
   }
+  free.forEach((p) => { clampPiece(p, A); moveEl(p); });
   const left = Math.max(0, (S.endAt - now) / 1000);
   const bar = document.querySelector(".ftop .timer i"); if (bar) bar.style.width = Math.min(100, (left / cfg.time) * 100) + "%";
   const tt = document.getElementById("ftime"); if (tt) tt.textContent = `⏱️ ${Math.ceil(left)}s`;
@@ -1344,8 +2001,8 @@ function beltHTML() {
   const c = S.target, cfg = FCFG[P.level];
   const items = S.belt.map((id) => { const p = S.pieces[id]; return `<button class="tile ${p.type} pop" data-act="unbelt" data-id="${id}">${fmtPiece(p)}</button>`; });
   if (cfg.slots !== "none") for (let i = S.belt.length; i < c.parts.length; i++)
-    items.push(`<div class="ph">${cfg.slots === "typed" ? { pre: "prefix", root: "root", suf: "suffix" }[partType(c, i)] : "?"}</div>`);
-  if (!items.length) items.push(`<span class="label">Drop pieces here, in order ➜</span>`);
+    items.push(`<div class="ph">${cfg.slots === "typed" ? { pre: tx.prefix, root: tx.root, suf: tx.suffix }[partType(c, i)] : "?"}</div>`);
+  if (!items.length) items.push(`<span class="label">${tx.beltDrop}</span>`);
   return items.join("");
 }
 const updateBelt = () => { const b = document.getElementById("belt"); if (b) b.innerHTML = beltHTML(); };
@@ -1374,15 +2031,15 @@ function checkBelt() {
     const pts = 50 * c.parts.length + (S.streak - 1) * 20;
     S.score += pts; S.endAt += cfg.bonus * 1000;
     b.innerHTML = `<div class="made pop">${c.word}</div>`;
-    msg.innerHTML = `${pick(CHEERS)} ${breakdown(c)} = <b>${c.word}</b> <span style="color:var(--good)">+${pts}</span> · ⏱️ +${cfg.bonus}s${spellTip(c) ? "<br>" + spellTip(c) : ""}`;
-    document.getElementById("fscore").textContent = "Score " + S.score;
-    document.getElementById("fmade").textContent = `🏭 ${S.made} built`;
-    sfx.good(); confettiAt(b, 70); floater(document.getElementById("arena"), "+" + pts);
-    setTimeout(() => { if (S.screen === "factory" && S.lock) newTarget(); }, spellTip(c) ? 2000 : 1400);
+    msg.innerHTML = `${pick(tx.cheers)} ${breakdown(c)} = <b>${c.word}</b> <span style="color:var(--good)">+${pts}</span> · ⏱️ +${cfg.bonus}s${spellTip(c) ? "<br>" + spellTip(c) : ""}`;
+    document.getElementById("fscore").textContent = `${tx.score} ${S.score}`;
+    document.getElementById("fmade").textContent = tx.built(S.made);
+    sfx.good(); confettiAt(b, 70); floater(document.getElementById("arena"), "+" + pts); sayWordQuick(c.word);
+    setTimeout(() => { if (S.screen === "factory" && S.lock) newTarget(); }, spellTip(c) ? 2200 : 1500);
   } else {
     S.streak = 0; S.lock = true;
     b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); sfx.bad();
-    msg.innerHTML = "Oops! Those pieces don't make the word. Try a different piece or order!";
+    msg.innerHTML = tx.fOops;
     const ids = S.belt;
     setTimeout(() => { if (S.screen !== "factory") return; S.belt = []; ids.forEach(releasePiece); S.lock = false; updateBelt(); }, 450);
   }
@@ -1391,16 +2048,15 @@ function factorySkip() {
   if (S.lock) return;
   const c = S.target;
   S.endAt -= 3000; S.streak = 0; sfx.tap();
-  newTarget(`Skipped! That one was ${breakdown(c)} = <b>${c.word}</b>.`);
+  newTarget(tx.fSkipped(breakdown(c), c.word));
 }
 function factoryEnd() {
   clearTimers();
   const stars = S.made >= 10 ? 3 : S.made >= 6 ? 2 : S.made >= 3 ? 1 : 0;
   const newBest = S.score > best().factory; if (newBest) { best().factory = S.score; save(); }
-  go("results", { score: S.score, stars, newBest, again: "factory", line: `⏰ Time's up! You built ${S.made} word${S.made === 1 ? "" : "s"}.` });
+  go("results", { score: S.score, stars, newBest, again: "factory", line: tx.fEnd(S.made) });
   sfx.win(); if (stars) confetti(innerWidth / 2, innerHeight / 3, 140);
 }
-// dragging the floating pieces
 document.addEventListener("pointerdown", (e) => {
   if (S.screen !== "factory" || e.button > 0 || S.lock) return;
   const el = e.target.closest(".fpiece"); if (!el) return;
@@ -1426,71 +2082,403 @@ document.addEventListener("pointermove", (e) => {
 function endFactoryDrag(e, cancelled) {
   if (!fdrag || e.pointerId !== fdrag.pid) return;
   const d = fdrag; fdrag = null;
-  if (!d.on) return;                      // a tap: the click handler sends it to the belt
+  if (!d.on) return;
   skipClick = true; setTimeout(() => (skipClick = false), 0);
   pieceEl(d.id)?.classList.remove("held");
   document.getElementById("belt")?.classList.remove("hot");
   if (!cancelled && overBelt(e.clientX, e.clientY)) return addToBelt(d.id);
-  const p = S.pieces[d.id], h = d.hist, A = arenaBox();   // let go: fling it with the drag's speed
+  const p = S.pieces[d.id], h = d.hist, A = arenaBox();
   if (h.length > 1) { const dt = Math.max(0.016, (h[h.length - 1].t - h[0].t) / 1000);
     p.vx = Math.max(-700, Math.min(700, (h[h.length - 1].x - h[0].x) / dt)); p.vy = Math.max(-700, Math.min(700, (h[h.length - 1].y - h[0].y) / dt)); }
-  if (p.y > A.h - p.h) p.y = A.h - p.h;
+  clampPiece(p, A);
 }
 document.addEventListener("pointerup", (e) => endFactoryDrag(e, false));
 document.addEventListener("pointercancel", (e) => endFactoryDrag(e, true));
 
 /* =========================================================
-   MEANING MATCH (quiz)
+   SPEECH: a clear voice for ESL learners
    ========================================================= */
-const SPELL_SKIP = new Set(["likable", "unlikable", "usable", "unusable"]);   // these have accepted alternate spellings
+const speechOK = "speechSynthesis" in window;
+const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Deranged|Hysterical/i;
+const CHARACTER = /Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Abuel|Rocko|Eddy|Flo\b|Reed|Sandy|Shelley|Princess/i;
+function voiceScore(v) {
+  if (!new RegExp("^" + LANG, "i").test(v.lang) || NOVELTY.test(v.name)) return -1;
+  const n = v.name;
+  let s;
+  if (ES) {
+    s = /premium/i.test(n) ? 100 : /natural/i.test(n) ? 96 : /mejorada|enhanced/i.test(n) ? 92 : /^Google español de Estados Unidos/i.test(n) ? 88
+      : /^Google español/i.test(n) ? 84 : /siri/i.test(n) ? 85
+      : /Paulina|Mónica|Monica|Juan|Jorge|Diego|Angélica|Angelica|Francisca|Isabela|Marisol|Soledad|Carlos|Elvira|Dalia|Jimena|Lucía|Lucia/i.test(n) ? 65 : CHARACTER.test(n) ? 20 : 40;
+    if (/es[-_](US|MX|419)/i.test(v.lang)) s += 6; else if (/es[-_]ES/i.test(v.lang)) s += 3;
+  } else {
+    s = /premium/i.test(n) ? 100 : /natural/i.test(n) ? 96 : /enhanced/i.test(n) ? 92 : /^Google US English/i.test(n) ? 88
+      : /siri/i.test(n) ? 85 : /^Google UK English Female/i.test(n) ? 75
+      : /Samantha|Ava|Allison|Nicky|Zoe|Susan|Evan|Tom|Joelle|Nathan|Aaron|Noelle|Aria|Jenny|Guy/i.test(n) ? 65 : CHARACTER.test(n) ? 20 : 40;
+    if (/en[-_]US/i.test(v.lang)) s += 5;
+  }
+  return s;
+}
+function voiceList() {
+  if (!speechOK) return [];
+  return speechSynthesis.getVoices().map((v) => ({ v, s: voiceScore(v) })).filter((x) => x.s >= 0).sort((a, b) => b.s - a.s).map((x) => x.v);
+}
+function pickVoice(localOnly = false) {
+  const list = voiceList().filter((v) => !localOnly || v.localService);
+  return (!localOnly && P.voiceName && list.find((v) => v.name === P.voiceName)) || list[0] || null;
+}
+let speakToken = 0;
+function speakSeq(items, force = false) {
+  if (!speechOK || (P.muted && !force)) return;
+  const token = ++speakToken;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  let i = 0, localOnly = false;
+  const next = () => {
+    if (token !== speakToken || i >= items.length) return;
+    const it = items[i], u = new SpeechSynthesisUtterance(it.text), v = pickVoice(localOnly);
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = ES ? "es-MX" : "en-US";
+    u.rate = Math.max(0.4, Math.min(1.2, (P.rate || 0.8) * (it.slow || 1)));
+    let done = false;
+    const fin = () => { if (done) return; done = true; i++; setTimeout(next, it.gap ?? 300); };
+    u.onend = fin;
+    u.onerror = (e) => {
+      if (!done && !localOnly && v && !v.localService && e.error !== "interrupted" && e.error !== "canceled") { done = true; localOnly = true; setTimeout(next, 50); }
+      else fin();
+    };
+    setTimeout(fin, 2500 + (it.text.length * 180) / u.rate);
+    try { speechSynthesis.speak(u); } catch (e) { fin(); }
+  };
+  setTimeout(next, 150);
+}
+const cleanMeaning = (m) => m.replace(/_+/g, ES ? "algo" : "blank").replace(/…/g, "").replace(/;/g, ",");
+function sayWord(c, slow = false, force = false) {
+  const items = [{ text: c.word, slow: slow ? 0.7 : 1, gap: 700 }];
+  if (P.sayTwice) items.push({ text: c.word, slow: slow ? 0.7 : 1, gap: 500 });
+  if (P.sayMeaning && c.meaning) items.push({ text: tx.speakMeans + " " + cleanMeaning(c.meaning) + ".", gap: 0 });
+  speakSeq(items, force);
+}
+const sayWordQuick = (w) => speakSeq([{ text: w }]);
+const PRON = ES ? { s: "ese", i: "i" } : { un: "un", dis: "diss", non: "non", in: "in", im: "im", re: "ree", pre: "pree", mis: "miss", over: "over",
+  ful: "full", less: "less", ness: "ness", er: "er", est: "est", ly: "lee", able: "uh-bull", ment: "ment", ing: "ing", ed: "ed", y: "ee", ion: "shun" };
+function sayParts(c, force = false) {
+  const items = c.parts.map((p, i) => ({ text: partType(c, i) === "root" ? p : PRON[p] || p, slow: 0.85, gap: 550 }));
+  items.push({ text: c.word, gap: 0 });
+  speakSeq(items, force);
+}
+const SAMPLE = () => ALL.find((c) => c.word === tx.sample) || ALL[0];
+const rateLabel = (r) => tx.voice.rates[r < 0.62 ? 0 : r < 0.78 ? 1 : r < 0.95 ? 2 : 3];
+function voiceHTML() {
+  const V = tx.voice, list = voiceList(), cur = pickVoice();
+  return `<div class="vbox card"><div class="bar"><h2>${V.title}</h2><button class="back" data-act="vclose" aria-label="Close">✕</button></div>
+    ${!speechOK ? `<p style="font-size:18px">${V.none}</p>` : `
+    <label class="vlab">${V.voice}
+      <select id="vsel">${list.map((v, i) => `<option value="${v.name}" ${cur && v.name === cur.name ? "selected" : ""}>${i === 0 ? "⭐ " : ""}${v.name} (${v.lang})${v.localService ? "" : " · " + V.online}</option>`).join("")}</select>
+      <span class="vnote">${V.star}</span></label>
+    <label class="vlab">${V.speed} <span id="vrateval">${rateLabel(P.rate)}</span>
+      <input type="range" id="vrate" min="0.5" max="1.1" step="0.05" value="${P.rate}"></label>
+    <label class="vchk"><input type="checkbox" id="vtwice" ${P.sayTwice ? "checked" : ""}> ${V.twice}</label>
+    <label class="vchk"><input type="checkbox" id="vmean" ${P.sayMeaning ? "checked" : ""}> ${V.meaning}</label>
+    <div class="actions" style="justify-content:flex-start"><button class="btn go small" data-act="vtest">${V.test}</button><button class="btn small" data-act="vtestparts">${V.testParts}</button></div>
+    <div class="vtip">${V.tip}</div>`}
+    <div class="actions"><button class="btn go" data-act="vclose">${V.done}</button></div></div>`;
+}
+function openVoice() { closeVoice(); const m = document.createElement("div"); m.id = "vmodal"; m.className = "vmodal"; m.innerHTML = voiceHTML(); document.body.appendChild(m); }
+function closeVoice() { document.getElementById("vmodal")?.remove(); }
+if (speechOK) {
+  try { speechSynthesis.getVoices(); } catch (e) {}
+  speechSynthesis.addEventListener?.("voiceschanged", () => { const m = document.getElementById("vmodal"); if (m) m.innerHTML = voiceHTML(); });
+}
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.id === "vsel") { P.voiceName = t.value; save(); sayWord(SAMPLE(), false, true); }
+  if (t.id === "vrate") { P.rate = +t.value; save(); sayWord(SAMPLE(), false, true); }
+  if (t.id === "vtwice") { P.sayTwice = t.checked; save(); }
+  if (t.id === "vmean") { P.sayMeaning = t.checked; save(); }
+});
+document.addEventListener("input", (e) => { if (e.target.id === "vrate") document.getElementById("vrateval").textContent = rateLabel(+e.target.value); });
+
+/* =========================================================
+   SPELL IT (look, cover, spell, check)
+   ========================================================= */
+const SCFG = {
+  easy:   { count: 6, look: true,  keys: "scramble", tries: 3, hints: 2 },
+  medium: { count: 8, look: true,  keys: "abc",      tries: 3, hints: 2 },
+  hard:   { count: 8, look: false, keys: "abc",      tries: 2, hints: 1 },
+};
+const SPELL_SKIP = ES ? new Set() : new Set(["likable", "unlikable", "usable", "unusable"]);
+const LETTER = ES ? /^[a-zñáéíóúü]$/i : /^[a-z]$/i;
+function colorWord(c) {
+  const w = c.word;
+  if (c.parts.join("") === w) return c.parts.map((p, i) => `<span class="c-${partType(c, i)}">${p}</span>`).join("");
+  let a = 0, b = w.length, pre = "", suf = "";
+  if (c.pre.length && w.startsWith(c.pre[0])) { pre = c.pre[0]; a = pre.length; }
+  const last = c.suf[c.suf.length - 1];
+  if (last && w.endsWith(last) && w.length - last.length > a) { suf = last; b = w.length - last.length; }
+  return (pre ? `<span class="c-pre">${pre}</span>` : "") + `<span class="c-root">${w.slice(a, b)}</span>` + (suf ? `<span class="c-suf">${suf}</span>` : "");
+}
+function pickSpellWords() {
+  const n = SCFG[P.level].count;
+  const maxLen = narrow() ? 11 : 13;
+  const pool = levelPool().filter((c) => c.meaning && c.word.length <= maxLen && !SPELL_SKIP.has(c.word));
+  const tricky = shuffle(pool.filter((c) => spellTip(c))), plain = shuffle(pool.filter((c) => !spellTip(c)));
+  let list;
+  if (P.level === "easy") list = shuffle(pool.filter((c) => c.word.length <= 8));
+  else if (P.level === "medium") list = [...tricky.slice(0, 3), ...plain];
+  else list = [...tricky.slice(0, 4), ...plain.filter((c) => c.parts.length >= 3), ...plain];
+  const seen = new Set(), out = [];
+  for (const c of list) { if (out.length === n) break; if (!seen.has(c.word)) { seen.add(c.word); out.push(c); } }
+  return shuffle(out);
+}
+function setupSpellWord() {
+  const c = S.list[S.i], cfg = SCFG[P.level], w = c.word;
+  S.typed = Array(w.length).fill(""); S.keyAt = Array(w.length).fill(-1); S.locked = Array(w.length).fill(false); S.marks = [];
+  S.tries = 0; S.hintsLeft = cfg.hints; S.hintsUsed = 0; S.hintText = ""; S.mood = "";
+  if (cfg.keys === "scramble") {
+    const extra = shuffle([..."abcdefghilmnoprstuy"].filter((ch) => !w.includes(ch))).slice(0, 2);
+    S.keys = shuffle([...w, ...extra]).map((ch) => ({ ch, used: false }));
+  }
+  if (cfg.look) { S.phase = "look"; S.bubble = tx.lookMsg; }
+  else { S.phase = "spell"; S.bubble = tx.listenMsg; }
+}
+function startSpell() {
+  go("spell", { list: pickSpellWords(), i: 0, score: 0, right: 0, phase: "look", typed: [], marks: [], keys: [] });
+  setupSpellWord(); render(); sayWord(S.list[0]);
+}
+function sPut(ch, ki = -1) {
+  if (S.phase !== "spell") return;
+  const idx = S.typed.indexOf(""); if (idx < 0) return;
+  if (SCFG[P.level].keys === "scramble") {
+    if (ki < 0) ki = S.keys.findIndex((k) => !k.used && k.ch === ch);
+    if (ki < 0) return;
+    S.keys[ki].used = true; ch = S.keys[ki].ch;
+  }
+  S.typed[idx] = ch; S.keyAt[idx] = ki; if (S.marks[idx] === "bad") S.marks[idx] = "";
+  sfx.tap(); render();
+}
+function sBack() {
+  if (S.phase !== "spell") return;
+  for (let k = S.typed.length - 1; k >= 0; k--) {
+    if (S.typed[k] && !S.locked[k]) {
+      if (S.keyAt[k] >= 0 && S.keys[S.keyAt[k]]) S.keys[S.keyAt[k]].used = false;
+      S.typed[k] = ""; S.keyAt[k] = -1; sfx.tap(); return render();
+    }
+  }
+}
+function sHint() {
+  const c = S.list[S.i];
+  if (S.phase !== "spell" || !S.hintsLeft) return;
+  S.hintsLeft--; S.hintsUsed++;
+  if (S.hintsUsed === 1 && c.parts.length > 1) {
+    S.hintText = "💡 " + c.parts.map((p, i) => partType(c, i) === "root" ? `<span class="c-root">${"_ ".repeat(p.length).trim()}</span>` : `<span class="c-${partType(c, i)}">${label(c, i)}</span>`).join(" + ");
+    if (spellTip(c)) S.hintText += `<br><span style="font-size:17px;color:var(--violet-d)">${tx.watchOut}</span>`;
+  } else {
+    const idx = S.typed.findIndex((t, k) => !S.locked[k] && t !== c.word[k]);
+    if (idx >= 0) {
+      if (S.keyAt[idx] >= 0 && S.keys[S.keyAt[idx]]) S.keys[S.keyAt[idx]].used = false;
+      S.typed[idx] = c.word[idx]; S.locked[idx] = true; S.marks[idx] = "ok"; S.keyAt[idx] = -1;
+      if (SCFG[P.level].keys === "scramble") { const ki = S.keys.findIndex((k) => !k.used && k.ch === c.word[idx]); if (ki >= 0) S.keys[ki].used = true; }
+      S.hintText = tx.letterIs(idx + 1, c.word[idx]);
+    }
+  }
+  sfx.tap(); render();
+}
+function sCheck() {
+  const c = S.list[S.i], w = c.word, cfg = SCFG[P.level];
+  if (S.phase !== "spell") return;
+  if (S.typed.includes("")) { S.bubble = tx.fillFirst; S.mood = "sad"; return render(); }
+  S.tries++;
+  const tip = spellTip(c);
+  if (S.typed.join("") === w) {
+    const pts = Math.max(20, 100 + w.length * 5 - S.hintsUsed * 25 - (S.tries - 1) * 30);
+    S.score += pts; S.right++; S.phase = "done"; S.marks = [...w].map(() => "ok"); S.mood = "happy"; S.hintText = "";
+    S.bubble = `${pick(tx.cheers)} ${tx.spelled(w, pts)}${tip ? "<br>" + tip : ""}`;
+    render(); sfx.good(); confettiAt(document.getElementById("spellcard"), 70); sayWordQuick(w);
+    return;
+  }
+  S.marks = [...w].map((ch, k) => (S.typed[k] === ch ? "ok" : "bad"));
+  S.mood = "sad"; S.shake = true;
+  if (S.tries >= cfg.tries) {
+    S.phase = "done";
+    S.marks = S.marks.map((m) => (m === "bad" ? "fix" : "ok")); S.typed = [...w];
+    S.bubble = tx.spellReveal(w) + (tip ? "<br>" + tip : "");
+    S.hintText = "";
+    render(); sfx.bad(); sayWordQuick(w); return;
+  }
+  S.marks.forEach((m, k) => {
+    if (m === "ok") S.locked[k] = true;
+    else { if (S.keyAt[k] >= 0 && S.keys[S.keyAt[k]]) S.keys[S.keyAt[k]].used = false; S.typed[k] = ""; S.keyAt[k] = -1; }
+  });
+  const nBad = S.marks.filter((m) => m === "bad").length;
+  S.bubble = tx.almost(nBad) + (tip && S.tries === 1 ? `<br>${tx.hintWord} ${tip.replace(/^(Spelling tip: |Ojo: )/, "")}` : "");
+  render(); sfx.bad();
+}
+function sNext() {
+  if (S.i + 1 < S.list.length) { S.i++; setupSpellWord(); render(); sayWord(S.list[S.i]); return; }
+  const r = S.right / S.list.length;
+  const stars = r >= 0.9 ? 3 : r >= 0.65 ? 2 : r >= 0.35 ? 1 : 0;
+  const newBest = S.score > best().spell; if (newBest) { best().spell = S.score; save(); }
+  go("results", { score: S.score, stars, newBest, again: "spell", line: tx.spellEnd(S.right, S.list.length) });
+  sfx.win(); if (stars) confetti(innerWidth / 2, innerHeight / 3, 140);
+}
+document.addEventListener("keydown", (e) => {
+  if (S.screen !== "spell" || e.metaKey || e.ctrlKey || e.altKey || document.getElementById("vmodal")) return;
+  if (S.phase === "look" && e.key === "Enter") { e.preventDefault(); S.phase = "spell"; S.bubble = tx.hiddenMsg; sfx.snap(); return render(); }
+  if (S.phase === "spell") {
+    if (LETTER.test(e.key)) { e.preventDefault(); return sPut(e.key.toLowerCase()); }
+    if (e.key === "Backspace") { e.preventDefault(); return sBack(); }
+    if (e.key === "Enter") { e.preventDefault(); return sCheck(); }
+  }
+  if (S.phase === "done" && e.key === "Enter") { e.preventDefault(); sNext(); }
+});
+
+/* =========================================================
+   MATCH UP (word part ↔ meaning)
+   ========================================================= */
+const MCFG = { easy: { pairs: 4, boards: ["pre", "suf", "root"] }, medium: { pairs: 5, boards: ["pre", "suf", "root"] },
+  hard: { pairs: 6, boards: ["pre", "suf", "root", "mix"] } };
+const LV_NUM = { easy: 1, medium: 2, hard: 3 };
+const mKey = (it) => it.t + ":" + it.v;
+const mLabel = (it) => (it.t === "pre" ? it.v + "-" : it.t === "suf" ? "-" + it.v : it.v);
+const mItem = (k) => MITEMS.find((it) => mKey(it) === k);
+function makeBoard(type) {
+  const n = MCFG[P.level].pairs, lv = LV_NUM[P.level];
+  const pool = MITEMS.filter((it) => it.lv <= lv && (type === "mix" || it.t === type));
+  const fresh = shuffle(pool.filter((it) => it.lv === lv)), older = pool.filter((it) => it.lv < lv);
+  const half = Math.ceil(n / 2);
+  const ordered = lv === 1 ? shuffle(pool) : [...fresh.slice(0, half), ...shuffle([...fresh.slice(half), ...older])];
+  const picked = [];
+  for (const it of ordered) {
+    if (picked.length === n) break;
+    if (picked.some((p) => p.g === it.g || p.m === it.m)) continue;
+    picked.push(it);
+  }
+  return { type, parts: shuffle(picked), cards: shuffle(picked), matched: [] };
+}
+function startMatch() {
+  const boards = MCFG[P.level].boards;
+  go("match", { boards, bi: 0, board: makeBoard(boards[0]), sel: null, selCard: null, matches: 0, mistakes: 0, streak: 0, score: 0,
+    t0: performance.now(), lock: false, mood: "", bubble: tx.mIntro });
+  timer = setInterval(() => { const el = document.getElementById("mtime"); if (el) el.textContent = `⏱️ ${Math.floor((performance.now() - S.t0) / 1000)}s`; }, 250);
+}
+function tryMatch(pk, ck) {
+  const B = S.board;
+  if (S.lock || B.matched.includes(pk) || B.matched.includes(ck)) return;
+  S.sel = S.selCard = null;
+  const part = mItem(pk), card = mItem(ck);
+  if (pk === ck) {
+    B.matched.push(pk); S.streak++; S.matches++;
+    const pts = 100 + (S.streak - 1) * 15; S.score += pts; S.flashK = pk; S.mood = "happy";
+    S.bubble = `${pick(tx.cheers)} ${tx.mGood(mLabel(part), part.m + enSpan(part.en), part.ex, pts)}`;
+    const done = B.matched.length === B.parts.length;
+    if (done && S.bi + 1 < S.boards.length) S.bubble += tx.mNext(tx.boardNames[S.boards[S.bi + 1]]);
+    render(); sfx.good(); confettiAt(document.querySelector(`.mcard[data-k="${CSS.escape(pk)}"]`), done ? 90 : 35);
+    if (done) { S.lock = true; setTimeout(() => { if (S.screen === "match") nextBoard(); }, 1600); }
+  } else {
+    S.mistakes++; S.streak = 0; S.shakeK = ck; S.mood = "sad";
+    S.bubble = tx.mBad(mLabel(part), card.m);
+    render(); sfx.bad();
+  }
+}
+function nextBoard() {
+  if (S.bi + 1 < S.boards.length) {
+    S.bi++; S.board = makeBoard(S.boards[S.bi]); S.lock = false; S.mood = "";
+    S.bubble = tx.mRound(tx.boardNames[S.board.type], S.board.type);
+    sfx.snap(); return render();
+  }
+  const secs = Math.round((performance.now() - S.t0) / 1000);
+  const par = S.matches * 8, timeBonus = Math.max(0, par - secs) * 5;
+  const score = S.score + timeBonus;
+  const stars = S.mistakes <= 1 ? 3 : S.mistakes <= 4 ? 2 : 1;
+  const newBest = score > best().match; if (newBest) { best().match = score; save(); }
+  go("results", { score, stars, newBest, again: "match", line: tx.mEnd(S.matches, secs, S.mistakes, timeBonus) });
+  sfx.win(); confetti(innerWidth / 2, innerHeight / 3, 140);
+}
+let mdrag = null;
+document.addEventListener("pointerdown", (e) => {
+  if (S.screen !== "match" || e.button > 0 || S.lock) return;
+  const el = e.target.closest(".mpart:not(.done)"); if (!el) return;
+  mdrag = { el, k: el.dataset.k, pid: e.pointerId, x0: e.clientX, y0: e.clientY, on: false };
+});
+const cardAt = (x, y) => document.elementFromPoint(x, y)?.closest(".mcard:not(.done)");
+document.addEventListener("pointermove", (e) => {
+  if (!mdrag || e.pointerId !== mdrag.pid) return;
+  if (!mdrag.on) {
+    if (Math.hypot(e.clientX - mdrag.x0, e.clientY - mdrag.y0) < 8) return;
+    mdrag.on = true;
+    const g = mdrag.el.cloneNode(true); g.classList.add("ghost"); g.classList.remove("sel");
+    document.body.appendChild(g); mdrag.ghost = g; mdrag.el.classList.add("lifted"); document.body.classList.add("dragging"); sfx.tap();
+  }
+  e.preventDefault();
+  mdrag.ghost.style.left = e.clientX + "px"; mdrag.ghost.style.top = e.clientY + "px";
+  const c = cardAt(e.clientX, e.clientY);
+  document.querySelectorAll(".mcard.hot").forEach((x) => x !== c && x.classList.remove("hot"));
+  if (c && !c.classList.contains("hot")) { c.classList.add("hot"); tone(880, 0.04, "triangle", 0.05); }
+}, { passive: false });
+function endMatchDrag(e, cancelled) {
+  if (!mdrag || e.pointerId !== mdrag.pid) return;
+  const d = mdrag; mdrag = null;
+  if (!d.on) return;
+  skipClick = true; setTimeout(() => (skipClick = false), 0);
+  document.body.classList.remove("dragging"); d.ghost.remove(); d.el.classList.remove("lifted");
+  document.querySelectorAll(".mcard.hot").forEach((x) => x.classList.remove("hot"));
+  const c = cancelled ? null : cardAt(e.clientX, e.clientY);
+  if (c) tryMatch(d.k, c.dataset.k);
+}
+document.addEventListener("pointerup", (e) => endMatchDrag(e, false));
+document.addEventListener("pointercancel", (e) => endMatchDrag(e, true));
+
+/* =========================================================
+   MEANING QUIZ
+   ========================================================= */
 const affixesIn = (pool, isPre) => [...new Set(pool.flatMap((c) => (isPre ? c.pre : c.suf)))];
+const groupOf = (T, a) => T[a].g || T[a].m;
 function qMeaningToWord(pool) {
   const c = pick(pool.filter((x) => x.meaning));
   let others = shuffle(pool.filter((x) => x.root === c.root && x.word !== c.word)).slice(0, 3);
   if (others.length < 3) others = others.concat(shuffle(pool.filter((x) => x.root !== c.root)).slice(0, 3 - others.length));
-  return { kind: "Which word?", prompt: `Which word means <b>“${c.meaning}”</b>?`,
+  return { kind: tx.qKinds.word, prompt: tx.qWhich(c.meaning) + enSpan(c.en),
     options: shuffle([{ label: c.word, correct: true }, ...others.map((o) => ({ label: o.word, correct: false }))]),
     explain: `<b>${c.word}</b> = ${breakdown(c)}` };
 }
 function qPickAffix(pool) {
   const c = pick(pool.filter((x) => x.meaning && x.parts.length === 2));
   const full = ROOT_BY[c.root];
-  const isPre = c.pre.length === 1, aff = isPre ? c.pre[0] : c.suf[0];
+  const isPre = c.pre.length === 1, aff = isPre ? c.pre[0] : c.suf[0], T = isPre ? PREFIX : SUFFIX;
   const ok = (a) => a !== aff && !full.map.has(isPre ? `${a}+${c.root}` : `${c.root}+${a}`);
   const lvl = shuffle(affixesIn(pool, isPre).filter(ok));
-  const rest = shuffle(Object.keys(isPre ? PREFIX : SUFFIX).filter((a) => ok(a) && !lvl.includes(a)));
+  const rest = shuffle(Object.keys(T).filter((a) => ok(a) && !lvl.includes(a)));
   const fmt = (a) => (isPre ? a + "-" : "-" + a);
-  return { kind: isPre ? "Pick the prefix" : "Pick the suffix",
-    prompt: `Which ${isPre ? "prefix" : "suffix"} turns <b class="c-root">${c.root}</b> into a word that means <b>“${c.meaning}”</b>?`,
+  const fmtC = isPre ? `<span class="c-pre">${aff}-</span>` : `<span class="c-suf">-${aff}</span>`;
+  return { kind: isPre ? tx.qKinds.pickPre : tx.qKinds.pickSuf,
+    prompt: tx.qPick(isPre, c.root, c.meaning) + enSpan(c.en),
     options: shuffle([{ label: fmt(aff), correct: true }, ...[...lvl, ...rest].slice(0, 3).map((a) => ({ label: fmt(a), correct: false }))]),
-    explain: `${breakdown(c)} = <b>${c.word}</b>. ${isPre ? `<span class="c-pre">${aff}-</span>` : `<span class="c-suf">-${aff}</span>`} means “${(isPre ? PREFIX : SUFFIX)[aff].m}”.` };
+    explain: tx.exPick(breakdown(c), c.word, fmtC, affM(T, aff)) };
 }
 function qAffixMeaning(pool) {
   const isPre = Math.random() < 0.5, T = isPre ? PREFIX : SUFFIX;
   const withM = pool.filter((c) => c.meaning);
   const aff = pick(affixesIn(withM, isPre)), m = T[aff].m;
-  const groupOf = (a) => (isPre ? T[a].g : a);
-  const seenG = new Set([groupOf(aff)]), others = [];
+  const seenG = new Set([groupOf(T, aff)]), seenM = new Set([m]), others = [];
   for (const a of shuffle(Object.keys(T))) {
     if (others.length === 3) break;
-    if (seenG.has(groupOf(a)) || T[a].m === m) continue;
-    seenG.add(groupOf(a)); others.push(a);
+    if (seenG.has(groupOf(T, a)) || seenM.has(T[a].m)) continue;
+    seenG.add(groupOf(T, a)); seenM.add(T[a].m); others.push(a);
   }
   const ex = pick(withM.filter((c) => (isPre ? c.pre : c.suf).includes(aff)));
   const fmt = isPre ? `<span class="c-pre">${aff}-</span>` : `<span class="c-suf">-${aff}</span>`;
-  return { kind: isPre ? "Prefix power" : "Suffix power", prompt: `What does the ${isPre ? "prefix" : "suffix"} <b>${fmt}</b> mean?`,
-    options: shuffle([{ label: m, correct: true }, ...others.map((a) => ({ label: T[a].m, correct: false }))]),
-    explain: `${fmt} means “${m}”, like in <b>${ex.word}</b> (${ex.meaning}).` };
+  return { kind: isPre ? tx.qKinds.prePow : tx.qKinds.sufPow, prompt: tx.qMean(isPre, fmt),
+    options: shuffle([{ label: affM(T, aff), correct: true }, ...others.map((a) => ({ label: affM(T, a), correct: false }))]),
+    explain: tx.exMean(fmt, affM(T, aff), ex.word, mean(ex)) };
 }
+const stripAccents = (s) => s.normalize("NFD").replace(/[́̈]/g, "").normalize("NFC");
 function qSpelling(pool) {
   const cands = pool.filter((c) => spellTip(c) && !SPELL_SKIP.has(c.word));
   if (!cands.length) return qMeaningToWord(pool);
   const c = pick(cands), w = c.word, cat = c.parts.join("");
   const jj = c.pre.join("").length + c.root.length - 1;
   const dbl = (s, i) => s.slice(0, i) + s[i - 1] + s.slice(i);
-  const wrong = [...new Set([cat, dbl(w, jj), dbl(w, jj + 1), dbl(cat, jj + 1)])].filter((x) => x !== w).slice(0, 3);
+  const wrong = [...new Set([cat, ES ? stripAccents(w) : "", dbl(w, jj), dbl(w, jj + 1), dbl(cat, jj + 1)])].filter((x) => x && x !== w).slice(0, 3);
   if (wrong.length < 3) return qMeaningToWord(pool);
-  return { kind: "Spelling trap", prompt: `${breakdown(c)} = ?<br><span style="font-size:20px;color:var(--muted)">Which spelling is correct?</span>`,
+  return { kind: tx.qKinds.trap, prompt: `${breakdown(c)} = ?<br><span style="font-size:20px;color:var(--muted)">${tx.qSpell}</span>`,
     options: shuffle([{ label: w, correct: true }, ...wrong.map((x) => ({ label: x, correct: false }))]),
     explain: `<b>${w}</b>. ${spellTip(c)}` };
 }
@@ -1530,7 +2518,7 @@ function quizNext() {
   if (S.i + 1 < S.qs.length) { S.i++; S.picked = null; S.fb = null; render(); startQTimer(); return; }
   const stars = S.right >= 9 ? 3 : S.right >= 7 ? 2 : S.right >= 4 ? 1 : 0;
   const newBest = S.score > best().quiz; if (newBest) { best().quiz = S.score; save(); }
-  go("results", { score: S.score, stars, newBest, again: "quiz", line: `You got ${S.right} out of ${S.qs.length} right.` });
+  go("results", { score: S.score, stars, newBest, again: "quiz", line: tx.qEnd(S.right, S.qs.length) });
   sfx.win(); if (stars) confetti(innerWidth / 2, innerHeight / 3, 140);
 }
 
@@ -1539,399 +2527,43 @@ function quizNext() {
    ========================================================= */
 const answerCuts = (c) => { let p = 0; return c.parts.slice(0, -1).map((x) => (p += x.length)); };
 function startSplit() {
-  const n = L().split;
-  const pool = levelPool().filter((c) => c.parts.join("") === c.word && c.word.length <= 14);
+  const n = L().split, maxLen = narrow() ? 10 : 14;
+  let pool = levelPool().filter((c) => c.parts.join("") === c.word && c.word.length <= maxLen);
+  if (pool.length < n) pool = levelPool().filter((c) => c.parts.join("") === c.word && c.word.length <= 14);
   const two = shuffle(pool.filter((c) => c.parts.length === 2)), three = shuffle(pool.filter((c) => c.parts.length >= 3));
   let list;
   if (P.level === "easy") list = two.slice(0, n);
   else if (P.level === "medium") list = [...two.slice(0, n / 2), ...three.slice(0, n / 2)];
-  else list = [...three.slice(0, n), ...two].slice(0, n);
-  go("split", { list, i: 0, cuts: [], tries: 0, solved: false, score: 0, mood: "",
-    bubble: "Tap the dotted lines to <b>cut</b> the word into its parts, then press <b>Check</b>." });
+  else list = [...three.slice(0, n), ...two];
+  const seen = new Set(), out = [];
+  for (const c of [...list, ...shuffle(pool)]) { if (out.length === n) break; if (!seen.has(c.word)) { seen.add(c.word); out.push(c); } }
+  go("split", { list: out, i: 0, cuts: [], tries: 0, solved: false, score: 0, mood: "", bubble: tx.splitIntro });
 }
 function splitCheck() {
   const c = S.list[S.i], ans = answerCuts(c), mine = S.cuts.slice().sort((a, b) => a - b);
-  if (!mine.length) { S.bubble = "Tap a dotted line between letters to make a cut first!"; S.mood = "sad"; return render(); }
+  if (!mine.length) { S.bubble = tx.cutFirst; S.mood = "sad"; return render(); }
   if (mine.join() === ans.join()) {
     const pts = Math.max(40, 100 - S.tries * 30); S.score += pts;
-    S.solved = true; S.mood = "happy"; S.bubble = `${pick(CHEERS)} <b>${c.word}</b> has ${c.parts.length} parts. +${pts}`;
+    S.solved = true; S.mood = "happy"; S.bubble = `${pick(tx.cheers)} ${tx.splitGood(c.word, c.parts.length, pts)}`;
     render(); sfx.good(); confettiAt(document.getElementById("splitcard"), 60); return;
   }
   S.tries++; S.shake = true; S.mood = "sad";
-  if (S.tries >= 3) {
-    S.cuts = ans.slice(); S.solved = true; S.mood = "";
-    S.bubble = `Here's how it splits. Look for <b>${c.parts.length}</b> parts. You'll get the next one!`;
-  } else if (mine.length !== ans.length && P.level !== "hard") {
-    S.bubble = `Not quite! Hint: <b>${c.word}</b> has <b>${c.parts.length}</b> parts, so you need <b>${ans.length}</b> cut${ans.length > 1 ? "s" : ""}.`;
-  } else {
-    S.bubble = `Not quite! Hint: the root word is <b class="c-root">${c.parts[c.ri]}</b>.`;
-  }
+  if (S.tries >= 3) { S.cuts = ans.slice(); S.solved = true; S.mood = ""; S.bubble = tx.splitReveal(c.parts.length); }
+  else if (mine.length !== ans.length && P.level !== "hard") S.bubble = tx.needCuts(c.word, c.parts.length, ans.length);
+  else S.bubble = tx.rootHint(c.parts[c.ri]);
   render(); sfx.bad();
 }
 function splitNext() {
-  if (S.i + 1 < S.list.length) { S.i++; S.cuts = []; S.tries = 0; S.solved = false; S.mood = "";
-    S.bubble = "Next word! Where do the pieces snap apart?"; return render(); }
+  if (S.i + 1 < S.list.length) { S.i++; S.cuts = []; S.tries = 0; S.solved = false; S.mood = ""; S.bubble = tx.nextWordMsg; return render(); }
   const max = S.list.length * 100, r = S.score / max;
   const stars = r >= 0.85 ? 3 : r >= 0.6 ? 2 : r >= 0.3 ? 1 : 0;
   const newBest = S.score > best().split; if (newBest) { best().split = S.score; save(); }
-  go("results", { score: S.score, stars, newBest, again: "split", line: `You split ${S.list.length} words.` });
+  go("results", { score: S.score, stars, newBest, again: "split", line: tx.splitEnd(S.list.length) });
   sfx.win(); if (stars) confetti(innerWidth / 2, innerHeight / 3, 140);
 }
 
 /* =========================================================
-   SPELL IT (look, cover, spell, check)
-   ========================================================= */
-const SCFG = {
-  easy:   { count: 6, look: true,  keys: "scramble", tries: 3, hints: 2 },
-  medium: { count: 8, look: true,  keys: "abc",      tries: 3, hints: 2 },
-  hard:   { count: 8, look: false, keys: "abc",      tries: 2, hints: 1 },
-};
-/* ---------- speech: a clear voice for ESL learners ---------- */
-const speechOK = "speechSynthesis" in window;
-const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Deranged|Hysterical/i;
-const CHARACTER = /Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Eddy|Flo\b|Reed|Sandy|Shelley|Princess/i;
-function voiceScore(v) {
-  if (!/^en/i.test(v.lang) || NOVELTY.test(v.name)) return -1;
-  const n = v.name;
-  let s = /premium/i.test(n) ? 100 : /natural/i.test(n) ? 96 : /enhanced/i.test(n) ? 92 : /^Google US English/i.test(n) ? 88
-    : /siri/i.test(n) ? 85 : /^Google UK English Female/i.test(n) ? 75
-    : /Samantha|Ava|Allison|Nicky|Zoe|Susan|Evan|Tom|Joelle|Nathan|Aaron|Noelle|Aria|Jenny|Guy/i.test(n) ? 65 : CHARACTER.test(n) ? 20 : 40;
-  if (/en[-_]US/i.test(v.lang)) s += 5;
-  return s;
-}
-function voiceList() {
-  if (!speechOK) return [];
-  return speechSynthesis.getVoices().map((v) => ({ v, s: voiceScore(v) })).filter((x) => x.s >= 0).sort((a, b) => b.s - a.s).map((x) => x.v);
-}
-function pickVoice(localOnly = false) {
-  const list = voiceList().filter((v) => !localOnly || v.localService);
-  return (!localOnly && P.voiceName && list.find((v) => v.name === P.voiceName)) || list[0] || null;
-}
-let speakToken = 0;
-function speakSeq(items, force = false) {
-  if (!speechOK || (P.muted && !force)) return;
-  const token = ++speakToken;
-  try { speechSynthesis.cancel(); } catch (e) {}
-  let i = 0, localOnly = false;
-  const next = () => {
-    if (token !== speakToken || i >= items.length) return;
-    const it = items[i], u = new SpeechSynthesisUtterance(it.text), v = pickVoice(localOnly);
-    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
-    u.rate = Math.max(0.4, Math.min(1.2, (P.rate || 0.8) * (it.slow || 1)));
-    let done = false;
-    const fin = () => { if (done) return; done = true; i++; setTimeout(next, it.gap ?? 300); };
-    u.onend = fin;
-    u.onerror = (e) => {   // an online voice failed (e.g. no internet): retry with the best offline voice
-      if (!done && !localOnly && v && !v.localService && e.error !== "interrupted" && e.error !== "canceled") { done = true; localOnly = true; setTimeout(next, 50); }
-      else fin();
-    };
-    setTimeout(fin, 2500 + (it.text.length * 180) / u.rate);   // safety net if a browser never fires onend
-    try { speechSynthesis.speak(u); } catch (e) { fin(); }
-  };
-  setTimeout(next, 150);   // a short pause after cancel stops the first sound being clipped
-}
-const cleanMeaning = (m) => m.replace(/_+/g, "blank").replace(/…/g, "").replace(/;/g, ",");
-function sayWord(c, slow = false, force = false) {
-  const items = [{ text: c.word, slow: slow ? 0.7 : 1, gap: 700 }];
-  if (P.sayTwice) items.push({ text: c.word, slow: slow ? 0.7 : 1, gap: 500 });
-  if (P.sayMeaning && c.meaning) items.push({ text: "It means: " + cleanMeaning(c.meaning) + ".", gap: 0 });
-  speakSeq(items, force);
-}
-// how to say a prefix or suffix on its own (so "-ly" isn't read as the letters L Y)
-const PRON = { un: "un", dis: "diss", non: "non", in: "in", im: "im", re: "ree", pre: "pree", mis: "miss", over: "over",
-  ful: "full", less: "less", ness: "ness", er: "er", est: "est", ly: "lee", able: "uh-bull", ment: "ment", ing: "ing", ed: "ed", y: "ee", ion: "shun" };
-function sayParts(c, force = false) {
-  const items = c.parts.map((p, i) => ({ text: partType(c, i) === "root" ? p : PRON[p] || p, slow: 0.85, gap: 550 }));
-  items.push({ text: c.word, gap: 0 });
-  speakSeq(items, force);
-}
-const SAMPLE = () => ALL.find((c) => c.word === "fearlessness") || ALL[0];
-const rateLabel = (r) => (r < 0.62 ? "Very slow" : r < 0.78 ? "Slow" : r < 0.95 ? "A little slow" : "Normal");
-function voiceHTML() {
-  const list = voiceList(), cur = pickVoice();
-  return `<div class="vbox card"><div class="bar"><h2>🗣️ Voice settings</h2><button class="back" data-act="vclose" aria-label="Close">✕</button></div>
-    ${!speechOK ? `<p style="font-size:18px">This browser can't read words out loud. Try Chrome, Safari or Edge.</p>` : `
-    <label class="vlab">Voice
-      <select id="vsel">${list.map((v, i) => `<option value="${v.name}" ${cur && v.name === cur.name ? "selected" : ""}>${i === 0 ? "⭐ " : ""}${v.name} (${v.lang})${v.localService ? "" : " · online"}</option>`).join("")}</select>
-      <span class="vnote">⭐ = the clearest voice found on this device. Changing it plays a sample.</span></label>
-    <label class="vlab">Speed: <span id="vrateval">${rateLabel(P.rate)}</span>
-      <input type="range" id="vrate" min="0.5" max="1.1" step="0.05" value="${P.rate}"></label>
-    <label class="vchk"><input type="checkbox" id="vtwice" ${P.sayTwice ? "checked" : ""}> Say each word twice</label>
-    <label class="vchk"><input type="checkbox" id="vmean" ${P.sayMeaning ? "checked" : ""}> Also read the meaning out loud</label>
-    <div class="actions" style="justify-content:flex-start"><button class="btn go small" data-act="vtest">▶️ Test a word</button><button class="btn small" data-act="vtestparts">🧩 Test in parts</button></div>
-    <div class="vtip"><b>Want an even clearer voice?</b><br>
-      • <b>Chrome:</b> “Google US English” is very clear (it needs internet).<br>
-      • <b>Mac:</b> System Settings → Accessibility → Spoken Content → System voice → Manage Voices… → download <b>Ava (Premium)</b> or another Premium/Enhanced voice, then reload this page.<br>
-      • <b>iPad:</b> Settings → Accessibility → Spoken Content → Voices → English, then download a Premium/Enhanced voice.</div>`}
-    <div class="actions"><button class="btn go" data-act="vclose">Done</button></div></div>`;
-}
-function openVoice() { closeVoice(); const m = document.createElement("div"); m.id = "vmodal"; m.className = "vmodal"; m.innerHTML = voiceHTML(); document.body.appendChild(m); }
-function closeVoice() { document.getElementById("vmodal")?.remove(); }
-if (speechOK) {
-  try { speechSynthesis.getVoices(); } catch (e) {}
-  speechSynthesis.addEventListener?.("voiceschanged", () => { const m = document.getElementById("vmodal"); if (m) m.innerHTML = voiceHTML(); });
-}
-document.addEventListener("change", (e) => {
-  const t = e.target;
-  if (t.id === "vsel") { P.voiceName = t.value; save(); sayWord(SAMPLE(), false, true); }
-  if (t.id === "vrate") { P.rate = +t.value; save(); sayWord(SAMPLE(), false, true); }
-  if (t.id === "vtwice") { P.sayTwice = t.checked; save(); }
-  if (t.id === "vmean") { P.sayMeaning = t.checked; save(); }
-});
-document.addEventListener("input", (e) => { if (e.target.id === "vrate") document.getElementById("vrateval").textContent = rateLabel(+e.target.value); });
-function colorWord(c) {   // the word split into coloured chunks (best effort for spelling-change words)
-  const w = c.word;
-  if (c.parts.join("") === w) return c.parts.map((p, i) => `<span class="c-${partType(c, i)}">${p}</span>`).join("");
-  let a = 0, b = w.length, pre = "", suf = "";
-  if (c.pre.length && w.startsWith(c.pre[0])) { pre = c.pre[0]; a = pre.length; }
-  const last = c.suf[c.suf.length - 1];
-  if (last && w.endsWith(last) && w.length - last.length > a) { suf = last; b = w.length - last.length; }
-  return (pre ? `<span class="c-pre">${pre}</span>` : "") + `<span class="c-root">${w.slice(a, b)}</span>` + (suf ? `<span class="c-suf">${suf}</span>` : "");
-}
-function pickSpellWords() {
-  const n = SCFG[P.level].count;
-  const pool = levelPool().filter((c) => c.meaning && c.word.length <= 13 && !SPELL_SKIP.has(c.word));
-  const tricky = shuffle(pool.filter((c) => spellTip(c))), plain = shuffle(pool.filter((c) => !spellTip(c)));
-  let list;
-  if (P.level === "easy") list = shuffle(pool.filter((c) => c.word.length <= 8));
-  else if (P.level === "medium") list = [...tricky.slice(0, 3), ...plain];
-  else list = [...tricky.slice(0, 4), ...plain.filter((c) => c.parts.length >= 3), ...plain];
-  const seen = new Set(), out = [];
-  for (const c of list) { if (out.length === n) break; if (!seen.has(c.word)) { seen.add(c.word); out.push(c); } }
-  return shuffle(out);
-}
-function setupSpellWord() {
-  const c = S.list[S.i], cfg = SCFG[P.level], w = c.word;
-  S.typed = Array(w.length).fill(""); S.keyAt = Array(w.length).fill(-1); S.locked = Array(w.length).fill(false); S.marks = [];
-  S.tries = 0; S.hintsLeft = cfg.hints; S.hintsUsed = 0; S.hintText = ""; S.mood = "";
-  if (cfg.keys === "scramble") {
-    const extra = shuffle([..."abcdefghilmnoprstuy"].filter((ch) => !w.includes(ch))).slice(0, 2);
-    S.keys = shuffle([...w, ...extra]).map((ch) => ({ ch, used: false }));
-  }
-  if (cfg.look) {
-    S.phase = "look";
-    S.bubble = "👀 <b>Look</b> at the word. Notice its parts, then say it out loud. When you're ready, hide it!";
-  } else {
-    S.phase = "spell";
-    S.bubble = "👂 <b>Listen</b> carefully, then spell the word. Tap 🔊 to hear it again.";
-  }
-}
-function startSpell() {
-  go("spell", { list: pickSpellWords(), i: 0, score: 0, right: 0, phase: "look", typed: [], marks: [], keys: [] });
-  setupSpellWord(); render(); sayWord(S.list[0]);
-}
-function sPut(ch, ki = -1) {
-  if (S.phase !== "spell") return;
-  const idx = S.typed.indexOf(""); if (idx < 0) return;
-  if (SCFG[P.level].keys === "scramble") {
-    if (ki < 0) ki = S.keys.findIndex((k) => !k.used && k.ch === ch);
-    if (ki < 0) return;
-    S.keys[ki].used = true; ch = S.keys[ki].ch;
-  }
-  S.typed[idx] = ch; S.keyAt[idx] = ki; if (S.marks[idx] === "bad") S.marks[idx] = "";
-  sfx.tap(); render();
-}
-function sBack() {
-  if (S.phase !== "spell") return;
-  for (let k = S.typed.length - 1; k >= 0; k--) {
-    if (S.typed[k] && !S.locked[k]) {
-      if (S.keyAt[k] >= 0 && S.keys[S.keyAt[k]]) S.keys[S.keyAt[k]].used = false;
-      S.typed[k] = ""; S.keyAt[k] = -1; sfx.tap(); return render();
-    }
-  }
-}
-function sHint() {
-  const c = S.list[S.i];
-  if (S.phase !== "spell" || !S.hintsLeft) return;
-  S.hintsLeft--; S.hintsUsed++;
-  if (S.hintsUsed === 1 && c.parts.length > 1) {   // first hint: show the prefix/suffix, hide the root
-    S.hintText = "💡 " + c.parts.map((p, i) => partType(c, i) === "root" ? `<span class="c-root">${"_ ".repeat(p.length).trim()}</span>` : `<span class="c-${partType(c, i)}">${label(c, i)}</span>`).join(" + ");
-    if (spellTip(c)) S.hintText += `<br><span style="font-size:17px;color:var(--violet-d)">Watch out: the spelling changes when the parts join!</span>`;
-  } else {   // next hint: fill in the next letter
-    const idx = S.typed.findIndex((t, k) => !S.locked[k] && t !== c.word[k]);
-    if (idx >= 0) {
-      if (S.keyAt[idx] >= 0 && S.keys[S.keyAt[idx]]) S.keys[S.keyAt[idx]].used = false;
-      S.typed[idx] = c.word[idx]; S.locked[idx] = true; S.marks[idx] = "ok"; S.keyAt[idx] = -1;
-      if (SCFG[P.level].keys === "scramble") { const ki = S.keys.findIndex((k) => !k.used && k.ch === c.word[idx]); if (ki >= 0) S.keys[ki].used = true; }
-      S.hintText = `💡 Letter ${idx + 1} is <b>${c.word[idx]}</b>.`;
-    }
-  }
-  sfx.tap(); render();
-}
-function sCheck() {
-  const c = S.list[S.i], w = c.word, cfg = SCFG[P.level];
-  if (S.phase !== "spell") return;
-  if (S.typed.includes("")) { S.bubble = "Fill in every box first, then check!"; S.mood = "sad"; return render(); }
-  S.tries++;
-  const tip = spellTip(c);
-  if (S.typed.join("") === w) {
-    const pts = Math.max(20, 100 + w.length * 5 - S.hintsUsed * 25 - (S.tries - 1) * 30);
-    S.score += pts; S.right++; S.phase = "done"; S.marks = [...w].map(() => "ok"); S.mood = "happy"; S.hintText = "";
-    S.bubble = `${pick(CHEERS)} You spelled <b>${w}</b>! +${pts}${tip ? "<br>" + tip : ""}`;
-    render(); sfx.good(); confettiAt(document.getElementById("spellcard"), 70); speakSeq([{ text: w }]);
-    return;
-  }
-  S.marks = [...w].map((ch, k) => (S.typed[k] === ch ? "ok" : "bad"));
-  S.mood = "sad"; S.shake = true;
-  if (S.tries >= cfg.tries) {
-    S.phase = "done";
-    S.marks = S.marks.map((m) => (m === "bad" ? "fix" : "ok")); S.typed = [...w];
-    S.bubble = `Good try! It's spelled <b>${w}</b>. The yellow boxes are the letters to remember.${tip ? "<br>" + tip : ""}`;
-    S.hintText = "";
-    render(); sfx.bad(); speakSeq([{ text: w }]); return;
-  }
-  // keep the right letters locked in, clear the wrong ones
-  S.marks.forEach((m, k) => {
-    if (m === "ok") S.locked[k] = true;
-    else { if (S.keyAt[k] >= 0 && S.keys[S.keyAt[k]]) S.keys[S.keyAt[k]].used = false; S.typed[k] = ""; S.keyAt[k] = -1; }
-  });
-  const nBad = S.marks.filter((m) => m === "bad").length;
-  S.bubble = `Almost! The green letters are right. Fix the <b>${nBad}</b> red box${nBad > 1 ? "es" : ""}.${tip && S.tries === 1 ? "<br>Hint: " + tip.replace("Spelling tip: ", "") : ""}`;
-  render(); sfx.bad();
-}
-function sNext() {
-  if (S.i + 1 < S.list.length) { S.i++; setupSpellWord(); render(); sayWord(S.list[S.i]); return; }
-  const r = S.right / S.list.length;
-  const stars = r >= 0.9 ? 3 : r >= 0.65 ? 2 : r >= 0.35 ? 1 : 0;
-  const newBest = S.score > best().spell; if (newBest) { best().spell = S.score; save(); }
-  go("results", { score: S.score, stars, newBest, again: "spell", line: `You spelled ${S.right} of ${S.list.length} words correctly.` });
-  sfx.win(); if (stars) confetti(innerWidth / 2, innerHeight / 3, 140);
-}
-document.addEventListener("keydown", (e) => {
-  if (S.screen !== "spell" || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (S.phase === "look" && e.key === "Enter") { e.preventDefault(); S.phase = "spell"; S.bubble = "🙈 It's hidden! Now <b>spell</b> it. Tap 🔊 if you want to hear it again."; sfx.snap(); return render(); }
-  if (S.phase === "spell") {
-    if (/^[a-z]$/i.test(e.key)) { e.preventDefault(); return sPut(e.key.toLowerCase()); }
-    if (e.key === "Backspace") { e.preventDefault(); return sBack(); }
-    if (e.key === "Enter") { e.preventDefault(); return sCheck(); }
-  }
-  if (S.phase === "done" && e.key === "Enter") { e.preventDefault(); sNext(); }
-});
-
-/* =========================================================
-   MATCH UP (word part ↔ meaning)
-   ========================================================= */
-// [type, part, meaning, example, level it first appears, meaning group]
-const MATCH = [
-  ["pre","un","not","unhappy",1,"not"], ["pre","dis","not / the opposite of","dislike",1,"not"], ["pre","re","again","replay",1],
-  ["pre","pre","before","preview",1], ["pre","mis","wrongly","misspell",1], ["pre","over","too much","overeat",1],
-  ["pre","non","not","nonstop",2,"not"], ["pre","sub","under","submarine",2], ["pre","bi","two","bicycle",2], ["pre","tri","three","triangle",2],
-  ["pre","in","not","incorrect",3,"not"], ["pre","im","not","impossible",3,"not"], ["pre","tele","far away","telescope",3],
-  ["pre","inter","between","international",3], ["pre","micro","very small","microscope",3], ["pre","super","above / extra","superhero",3],
-  ["pre","anti","against","antifreeze",3], ["pre","trans","across","transport",3],
-  ["suf","ful","full of","hopeful",1,"full"], ["suf","less","without","fearless",1], ["suf","ness","the state of being","kindness",1],
-  ["suf","er","a person who…","teacher",1,"person"], ["suf","est","the most","tallest",1], ["suf","ly","in a ___ way","quickly",1],
-  ["suf","able","can be done","readable",2,"can"], ["suf","ment","the act or result of","payment",2], ["suf","ing","happening now","jumping",2],
-  ["suf","ed","already happened","jumped",2], ["suf","y","full of / having","rainy",2,"full"], ["suf","ion","the act of","action",2],
-  ["suf","ous","full of","joyous",3,"full"], ["suf","or","a person who…","actor",3,"person"], ["suf","ist","a person who…","artist",3,"person"],
-  ["suf","ible","can be done","visible",3,"can"], ["suf","ward","in the direction of","backward",3],
-  ["root","aqua","water","aquarium",1], ["root","bio","life","biology",1], ["root","geo","earth","geography",1], ["root","phon","sound","telephone",1],
-  ["root","photo","light","photograph",1], ["root","cycl","circle / wheel","bicycle",1], ["root","aud","hear","audio",1], ["root","ped","foot","pedal",1],
-  ["root","port","carry","portable",2], ["root","rupt","break","erupt",2], ["root","graph","write","autograph",2,"write"], ["root","spect","see / look","inspect",2,"see"],
-  ["root","dict","say","predict",2], ["root","struct","build","construct",2], ["root","therm","heat","thermometer",2], ["root","tract","pull","tractor",2],
-  ["root","ject","throw","eject",3], ["root","scrib","write","scribble",3,"write"], ["root","vis","see","vision",3,"see"],
-  ["root","mot","move","motor",3], ["root","meter","measure","centimeter",3], ["root","astro","star","astronaut",3],
-];
-const MITEMS = MATCH.map(([t, v, m, ex, lv, g]) => ({ t, v, m, ex, lv, g: g || v }));
-const MCFG = { easy: { pairs: 4, boards: ["pre", "suf", "root"] }, medium: { pairs: 5, boards: ["pre", "suf", "root"] },
-  hard: { pairs: 6, boards: ["pre", "suf", "root", "mix"] } };
-const LV_NUM = { easy: 1, medium: 2, hard: 3 };
-const BOARD_NAME = { pre: "Prefix round", suf: "Suffix round", root: "Root round", mix: "Mixed round" };
-const mKey = (it) => it.t + ":" + it.v;
-const mLabel = (it) => (it.t === "pre" ? it.v + "-" : it.t === "suf" ? "-" + it.v : it.v);
-const mItem = (k) => MITEMS.find((it) => mKey(it) === k);
-function makeBoard(type) {
-  const n = MCFG[P.level].pairs, lv = LV_NUM[P.level];
-  const pool = MITEMS.filter((it) => it.lv <= lv && (type === "mix" || it.t === type));
-  const fresh = shuffle(pool.filter((it) => it.lv === lv)), older = pool.filter((it) => it.lv < lv);
-  const half = Math.ceil(n / 2);   // Medium/Hard: at least half the board is new for that level
-  const ordered = lv === 1 ? shuffle(pool) : [...fresh.slice(0, half), ...shuffle([...fresh.slice(half), ...older])];
-  const picked = [];
-  for (const it of ordered) {
-    if (picked.length === n) break;
-    if (picked.some((p) => p.g === it.g || p.m === it.m)) continue;   // never two parts with the same meaning on one board
-    picked.push(it);
-  }
-  return { type, parts: shuffle(picked), cards: shuffle(picked), matched: [] };
-}
-function startMatch() {
-  const boards = MCFG[P.level].boards;
-  go("match", { boards, bi: 0, board: makeBoard(boards[0]), sel: null, selCard: null, matches: 0, mistakes: 0, streak: 0, score: 0,
-    t0: performance.now(), lock: false, mood: "",
-    bubble: "<b>Drag</b> each word part onto its meaning, or tap a part and then tap the meaning." });
-  timer = setInterval(() => { const el = document.getElementById("mtime"); if (el) el.textContent = `⏱️ ${Math.floor((performance.now() - S.t0) / 1000)}s`; }, 250);
-}
-function tryMatch(pk, ck) {
-  const B = S.board;
-  if (S.lock || B.matched.includes(pk) || B.matched.includes(ck)) return;
-  S.sel = S.selCard = null;
-  const part = mItem(pk), card = mItem(ck);
-  if (pk === ck) {
-    B.matched.push(pk); S.streak++; S.matches++;
-    const pts = 100 + (S.streak - 1) * 15; S.score += pts; S.flashK = pk; S.mood = "happy";
-    S.bubble = `${pick(CHEERS)} <b>${mLabel(part)}</b> means “${part.m}”, like in <b>${part.ex}</b>. +${pts}`;
-    const done = B.matched.length === B.parts.length;
-    if (done && S.bi + 1 < S.boards.length) S.bubble += `<br>Board complete! Next up: <b>${BOARD_NAME[S.boards[S.bi + 1]]}</b>…`;
-    render(); sfx.good(); confettiAt(document.querySelector(`.mcard[data-k="${pk}"]`), done ? 90 : 35);
-    if (done) { S.lock = true; setTimeout(() => { if (S.screen === "match") nextBoard(); }, 1600); }
-  } else {
-    S.mistakes++; S.streak = 0; S.shakeK = ck; S.mood = "sad";
-    S.bubble = `Not quite! <b>${mLabel(part)}</b> doesn't mean “${card.m}”. Try another one!`;
-    render(); sfx.bad();
-  }
-}
-function nextBoard() {
-  if (S.bi + 1 < S.boards.length) {
-    S.bi++; S.board = makeBoard(S.boards[S.bi]); S.lock = false; S.mood = "";
-    S.bubble = `${BOARD_NAME[S.board.type]}! Match each ${S.board.type === "mix" ? "part" : { pre: "prefix", suf: "suffix", root: "root" }[S.board.type]} to its meaning.`;
-    sfx.snap(); return render();
-  }
-  const secs = Math.round((performance.now() - S.t0) / 1000);
-  const par = S.matches * 8, timeBonus = Math.max(0, par - secs) * 5;
-  const score = S.score + timeBonus;
-  const stars = S.mistakes <= 1 ? 3 : S.mistakes <= 4 ? 2 : 1;
-  const newBest = score > best().match; if (newBest) { best().match = score; save(); }
-  go("results", { score, stars, newBest, again: "match",
-    line: `${S.matches} matches in ${secs} seconds with ${S.mistakes} mistake${S.mistakes === 1 ? "" : "s"}.${timeBonus ? ` Speed bonus +${timeBonus}!` : ""}` });
-  sfx.win(); confetti(innerWidth / 2, innerHeight / 3, 140);
-}
-// drag a word part onto a meaning card
-let mdrag = null;
-document.addEventListener("pointerdown", (e) => {
-  if (S.screen !== "match" || e.button > 0 || S.lock) return;
-  const el = e.target.closest(".mpart:not(.done)"); if (!el) return;
-  mdrag = { el, k: el.dataset.k, pid: e.pointerId, x0: e.clientX, y0: e.clientY, on: false };
-});
-const cardAt = (x, y) => document.elementFromPoint(x, y)?.closest(".mcard:not(.done)");
-document.addEventListener("pointermove", (e) => {
-  if (!mdrag || e.pointerId !== mdrag.pid) return;
-  if (!mdrag.on) {
-    if (Math.hypot(e.clientX - mdrag.x0, e.clientY - mdrag.y0) < 8) return;
-    mdrag.on = true;
-    const g = mdrag.el.cloneNode(true); g.classList.add("ghost"); g.classList.remove("sel");
-    document.body.appendChild(g); mdrag.ghost = g; mdrag.el.classList.add("lifted"); document.body.classList.add("dragging"); sfx.tap();
-  }
-  e.preventDefault();
-  mdrag.ghost.style.left = e.clientX + "px"; mdrag.ghost.style.top = e.clientY + "px";
-  const c = cardAt(e.clientX, e.clientY);
-  document.querySelectorAll(".mcard.hot").forEach((x) => x !== c && x.classList.remove("hot"));
-  if (c && !c.classList.contains("hot")) { c.classList.add("hot"); tone(880, 0.04, "triangle", 0.05); }
-}, { passive: false });
-function endMatchDrag(e, cancelled) {
-  if (!mdrag || e.pointerId !== mdrag.pid) return;
-  const d = mdrag; mdrag = null;
-  if (!d.on) return;                       // a tap: handled by the click handler
-  skipClick = true; setTimeout(() => (skipClick = false), 0);
-  document.body.classList.remove("dragging"); d.ghost.remove(); d.el.classList.remove("lifted");
-  document.querySelectorAll(".mcard.hot").forEach((x) => x.classList.remove("hot"));
-  const c = cancelled ? null : cardAt(e.clientX, e.clientY);
-  if (c) tryMatch(d.k, c.dataset.k);
-}
-document.addEventListener("pointerup", (e) => endMatchDrag(e, false));
-document.addEventListener("pointercancel", (e) => endMatchDrag(e, true));
-
-/* =========================================================
-   DRAG AND DROP (workshop tiles) — mouse, touch and pen
+   DRAG AND DROP (workshop tiles): mouse, touch and pen
    ========================================================= */
 let drag = null, skipClick = false;
 function normalizeSuffixes() { if (!S.s1 && S.s2) { S.s1 = S.s2; S.s2 = null; } }
@@ -1941,7 +2573,7 @@ function dropTargetAt(x, y, d) {
   if (!hit) return null;
   const slot = hit.closest("[data-drop]");
   if (slot) return slot.dataset.kind === kind ? slot.dataset.drop : null;
-  if (hit.closest("#bench")) {            // dropped somewhere on the bench: pick the best slot
+  if (hit.closest("#bench")) {
     if (kind === "pre") return "pre";
     if (d.from) return d.from;
     return !S.s1 || L().maxSuf < 2 ? "s1" : "s2";
@@ -1979,7 +2611,7 @@ document.addEventListener("pointermove", (e) => {
 function endDrag(e, cancelled) {
   if (!drag || e.pointerId !== drag.id) return;
   const d = drag; drag = null;
-  if (!d.on) return;                       // it was a tap: let the click handler do it
+  if (!d.on) return;
   skipClick = true; setTimeout(() => (skipClick = false), 0);
   document.body.classList.remove("dragging");
   const target = cancelled ? null : dropTargetAt(e.clientX, e.clientY, d);
@@ -1990,11 +2622,11 @@ function endDrag(e, cancelled) {
     normalizeSuffixes();
     S.popSlot = target === "s2" && !S.s2 ? "s1" : target;
     d.ghost.remove(); sfx.snap(); render();
-  } else if (d.from) {                     // dragged a tile off the bench: remove it
+  } else if (d.from) {
     S[d.from] = null; normalizeSuffixes();
     d.ghost.classList.add("back"); setTimeout(() => d.ghost.remove(), 220);
     tone(330, 0.08, "triangle", 0.07); render();
-  } else {                                 // dropped from the tray onto nothing: fly back
+  } else {
     const b = d.el.getBoundingClientRect();
     d.ghost.classList.add("back"); d.ghost.style.left = b.left + b.width / 2 + "px"; d.ghost.style.top = b.top + b.height / 2 + "px";
     setTimeout(() => { d.ghost.remove(); d.el.classList.remove("lifted"); }, 220);
@@ -2007,6 +2639,11 @@ document.addEventListener("pointercancel", (e) => endDrag(e, true));
 /* =========================================================
    INPUT
    ========================================================= */
+function setLang(l) {
+  try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
+  if (l === LANG && CHOSEN) return go("menu");
+  location.href = location.pathname + "?lang=" + l;
+}
 document.addEventListener("click", (e) => {
   if (skipClick) { skipClick = false; return; }
   if (e.target.id === "vmodal") return closeVoice();
@@ -2014,6 +2651,9 @@ document.addEventListener("click", (e) => {
   const a = el.dataset.act, v = el.dataset.v;
   switch (a) {
     case "go": sfx.tap(); return go(el.dataset.to);
+    case "setlang": sfx.snap(); return setLang(el.dataset.lang);
+    case "chooselang": sfx.tap(); return go("lang");
+    case "entog": P.showEn = !P.showEn; save(); document.body.classList.toggle("show-en", P.showEn); return render();
     case "mute": P.muted = !P.muted; save(); return render();
     case "level": P.level = el.dataset.lv; save(); sfx.snap(); return render();
     case "work": sfx.tap(); return startWork(+el.dataset.i);
@@ -2035,20 +2675,6 @@ document.addEventListener("click", (e) => {
     case "unbelt": return removeFromBelt(+el.dataset.id);
     case "fskip": return factorySkip();
     case "match": sfx.tap(); return startMatch();
-    case "spell": sfx.tap(); return startSpell();
-    case "say": return sayWord(S.list[S.i], false, true);
-    case "sayslow": return sayWord(S.list[S.i], true, true);
-    case "sayparts": return sayParts(S.list[S.i], true);
-    case "voice": return openVoice();
-    case "vclose": speakToken++; try { speechSynthesis.cancel(); } catch (e) {} return closeVoice();
-    case "vtest": return sayWord(SAMPLE(), false, true);
-    case "vtestparts": return sayParts(SAMPLE(), true);
-    case "shide": S.phase = "spell"; S.bubble = "🙈 It's hidden! Now <b>spell</b> it. Tap 🔊 if you want to hear it again."; sfx.snap(); return render();
-    case "skey": return el.dataset.ki !== undefined ? sPut(null, +el.dataset.ki) : sPut(el.dataset.ch);
-    case "sback": return sBack();
-    case "shint": return sHint();
-    case "scheckw": return sCheck();
-    case "snextw": sfx.tap(); return sNext();
     case "mpick":
       if (S.lock) return;
       if (S.selCard) return tryMatch(el.dataset.k, S.selCard);
@@ -2057,6 +2683,20 @@ document.addEventListener("click", (e) => {
       if (S.lock) return;
       if (S.sel) return tryMatch(S.sel, el.dataset.k);
       S.selCard = S.selCard === el.dataset.k ? null : el.dataset.k; sfx.tap(); return render();
+    case "spell": sfx.tap(); return startSpell();
+    case "say": return sayWord(S.list[S.i], false, true);
+    case "sayslow": return sayWord(S.list[S.i], true, true);
+    case "sayparts": return sayParts(S.list[S.i], true);
+    case "voice": return openVoice();
+    case "vclose": speakToken++; try { speechSynthesis.cancel(); } catch (e) {} return closeVoice();
+    case "vtest": return sayWord(SAMPLE(), false, true);
+    case "vtestparts": return sayParts(SAMPLE(), true);
+    case "shide": S.phase = "spell"; S.bubble = tx.hiddenMsg; sfx.snap(); return render();
+    case "skey": return el.dataset.ki !== undefined ? sPut(null, +el.dataset.ki) : sPut(el.dataset.ch);
+    case "sback": return sBack();
+    case "shint": return sHint();
+    case "scheckw": return sCheck();
+    case "snextw": sfx.tap(); return sNext();
     case "quiz": sfx.tap(); return startQuiz();
     case "answer": return answer(+el.dataset.i);
     case "qnext": sfx.tap(); return quizNext();
@@ -2068,7 +2708,7 @@ document.addEventListener("click", (e) => {
   }
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "Enter") return;
+  if (e.key !== "Enter" || document.getElementById("vmodal")) return;
   if (S.screen === "work") build();
   else if (S.screen === "quiz" && S.picked !== null) quizNext();
   else if (S.screen === "split") (S.solved ? splitNext : splitCheck)();

@@ -2,7 +2,16 @@
 
 A groovy, bubbly, 70s-style word game for kids. Students snap **prefixes** and **suffixes** onto **root words**, match word parts to their meanings, and practise spelling with a clear read-aloud voice. It works for elementary classrooms and ESL learners.
 
-It's a single HTML file with no install, no build step, no accounts and no tracking. Open `index.html` in a browser and play.
+It's a single HTML file with no install, no build step, no accounts and no tracking. Open `index.html` in a browser and play. It works on phones, tablets, Chromebooks and computers.
+
+## 🇺🇸 English · 🇲🇽 Español
+
+The start screen lets students choose a game:
+
+- **English:** build English words (un- + kind + -ness = unkindness).
+- **Español:** a full Spanish version that teaches Spanish prefixes, suffixes and roots (in- + feliz + -idad = infelicidad), with Spanish spelling tips (feliz → felicidad, rápido → rápidamente), ñ and accented letters in Spell It, and a Spanish read-aloud voice. Meanings appear in Spanish, and a **🇺🇸 Ver inglés** button shows the English meaning too.
+
+Each language keeps its own stars and scores. Link straight to a version with `?lang=en` or `?lang=es`, and switch any time with the 🌐 button.
 
 ## Game modes
 
@@ -46,9 +55,9 @@ For the clearest voice, download a free high-quality one once:
 
 All word data sits near the top of the `<script>` in `index.html`:
 
-- `ROOTS`: root words and the words built from them, one per line, e.g. `un+kind=unkind|not kind; mean`. Add `h:1` to make a root Hard-only.
-- `MATCH`: prefixes, suffixes and Latin/Greek roots for Match Up: `[type, part, meaning, example, level, meaning group]`.
-- `PREFIX` / `SUFFIX`: the meanings shown in the Guide and the quizzes.
+- English: `ROOTS_EN` (one word per line, e.g. `un+kind=unkind|not kind; mean`), `PREFIX_EN`, `SUFFIX_EN` and `MATCH_EN`.
+- Spanish: `ROOTS_ES` (e.g. `in+feliz=infeliz|que no es feliz; triste|unhappy`, with an optional spelling-tip code from `TIPS_ES`), `PREFIX_ES`, `SUFFIX_ES` and `MATCH_ES`.
+- Add `h:1` to a root to make it Hard-only. All screen text for both languages is in `STR`.
 
 ## Credits
 
