@@ -521,6 +521,23 @@ body.show-en .en{display:inline}
 .smeanline{text-align:center;font-size:22px;margin:16px 0 0}
 .bar h2 small{font-size:18px;color:var(--muted);font-family:"Fredoka",sans-serif}
 
+/* ---------- class code gate ---------- */
+.gatecard{max-width:420px;margin:18px auto 0;text-align:center;padding:24px 20px 26px}
+.gatelock{font-size:44px}
+.gatecard h2{font-family:"Bagel Fat One","Shrikhand","Fredoka",cursive;font-weight:400;font-size:28px;margin:6px 0 2px;color:var(--brown)}
+.gatesub{margin:0;color:var(--muted);font-size:17px}
+.gdots{display:flex;justify-content:center;gap:14px;margin:20px 0 6px}
+.gdot{width:22px;height:22px;border-radius:50%;border:3px solid var(--brown);background:var(--card)}
+.gdot.on{background:var(--violet);border-color:var(--violet-d);animation:pop .25s both}
+.gatemsg{min-height:24px;font-size:15px;color:var(--bad);margin:6px 0 12px}
+.gkeys{display:grid;grid-template-columns:repeat(3,76px);gap:12px;justify-content:center}
+.gkey{width:76px;height:76px;border-radius:50%;border:3px solid var(--brown);background-color:var(--card);font-size:30px;font-weight:700;box-shadow:0 5px 0 var(--brown);
+  background-image:radial-gradient(ellipse 34% 26% at 30% 24%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%);touch-action:manipulation}
+.gkey:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--brown)}
+.gkey.fn{background-color:var(--rose-l);font-size:24px}
+.gkey:disabled{opacity:.4}
+@media (max-width:600px){ .gkeys{grid-template-columns:repeat(3,64px);gap:10px} .gkey{width:64px;height:64px;font-size:26px} .gatecard h2{font-size:23px} }
+
 /* =========================================================
    RESPONSIVE: phones, tablets, touch screens
    ========================================================= */
@@ -1605,14 +1622,64 @@ function floater(el, text) {
    APP STATE + ROUTING
    ========================================================= */
 const $app = document.getElementById("app");
-let S = { screen: CHOSEN ? "menu" : "lang" };
+/* ---------- class code gate ----------
+   The page has no server, so this is a light gate: only a SHA-256 fingerprint of the code is stored
+   here, never the code. To change the code, set GATE_HASH to
+   sha256("wbl-gate-v1:" + newCode) and GATE_LEN to its length (e.g. in a terminal:
+   node -e 'console.log(require("crypto").createHash("sha256").update("wbl-gate-v1:1234").digest("hex"))').
+   Changing it locks every device again. */
+const GATE_HASH = "0263ee143bfecda5e97f2eba9fac4c0443523b6fe6b787728a1f4a1f451e3984";
+const GATE_LEN = 4;
+const GATE_KEY = "wbl-unlock";
+function sha256hex(ascii) {
+  // compact SHA-256 (works on file:// pages too, where crypto.subtle isn't available)
+  const rr = (v, a) => (v >>> a) | (v << (32 - a));
+  const maxWord = Math.pow(2, 32), words = [], bitLen = ascii.length * 8, k = [], isComposite = {};
+  let hash = [], primeCounter = 0, result = "", i, j;
+  for (let c = 2; primeCounter < 64; c++) {
+    if (!isComposite[c]) {
+      for (i = 0; i < 313; i += c) isComposite[i] = c;
+      hash[primeCounter] = (Math.pow(c, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
+    }
+  }
+  ascii += "\x80";
+  while (ascii.length % 64 - 56) ascii += "\x00";
+  for (i = 0; i < ascii.length; i++) { j = ascii.charCodeAt(i); if (j >> 8) return ""; words[i >> 2] |= j << ((3 - i) % 4) * 8; }
+  words[words.length] = (bitLen / maxWord) | 0;
+  words[words.length] = bitLen;
+  for (j = 0; j < words.length;) {
+    const w = words.slice(j, (j += 16)), old = hash;
+    hash = hash.slice(0, 8);
+    for (i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+      const t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ (~e & hash[6])) + k[i] +
+        (w[i] = i < 16 ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+      const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(t1 + t2) | 0].concat(hash);
+      hash[4] = (hash[4] + t1) | 0;
+      hash.pop();
+    }
+    for (i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) { const b = (hash[i] >> (j * 8)) & 255; result += (b < 16 ? "0" : "") + b.toString(16); }
+  return result;
+}
+let unlockedThisVisit = false;
+function gateOpen() {
+  if (unlockedThisVisit) return true;
+  try { return localStorage.getItem(GATE_KEY) === GATE_HASH; } catch (e) { return false; }
+}
+const G = { tries: 0, lockUntil: 0 };
+const firstScreen = () => (!gateOpen() ? "gate" : CHOSEN ? "menu" : "lang");
+let S = { screen: firstScreen(), entry: "" };
 let timer = null, raf = null, fdrag = null;
 function clearTimers() {
   if (timer) { clearInterval(timer); timer = null; }
   if (raf) { cancelAnimationFrame(raf); raf = null; }
   fdrag = null;
 }
-function go(screen, extra = {}) { clearTimers(); S = { screen, ...extra }; render(); scrollTo(0, 0); }
+function go(screen, extra = {}) { clearTimers(); if (!gateOpen()) { screen = "gate"; extra = { entry: "" }; } S = { screen, ...extra }; render(); scrollTo(0, 0); }
 function render() { $app.innerHTML = VIEWS[S.screen](); S.flash = null; S.shake = false; }
 const bubbleLogo = (words) => words.map((w, wi) => w.split("").map((ch, i) => `<span class="lt t${(i + wi * 4) % 3}" style="--d:${(i + wi * 4) * 0.08}s">${ch}</span>`).join("")).join('<span class="gap"></span>');
 
@@ -1620,6 +1687,23 @@ const bubbleLogo = (words) => words.map((w, wi) => w.split("").map((ch, i) => `<
    VIEWS
    ========================================================= */
 const VIEWS = {
+gate() {
+  const wait = Math.max(0, Math.ceil((G.lockUntil - Date.now()) / 1000));
+  const dots = Array.from({ length: GATE_LEN }, (_, i) => `<span class="gdot ${i < S.entry.length ? "on" : ""}"></span>`).join("");
+  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", ""];
+  return `<div class="menu gate">
+    <h1 class="logo">${bubbleLogo(["WORD", "LAB"])}</h1>
+    <div class="card gatecard ${S.shake ? "shake" : ""}">
+      <div class="gatelock">🔒</div>
+      <h2>Enter the class code</h2>
+      <p class="gatesub">Escribe el código de la clase</p>
+      <div class="gdots">${dots}</div>
+      <p class="gatemsg">${wait ? `⏳ Too many tries. Wait ${wait}s · Demasiados intentos. Espera ${wait} s` : S.msg || "&nbsp;"}</p>
+      <div class="gkeys">${keys.map((k) => k ? `<button class="gkey ${k === "⌫" ? "fn" : ""}" data-act="gkey" data-k="${k}" ${wait ? "disabled" : ""}>${k}</button>` : "<span></span>").join("")}</div>
+    </div>
+  </div>`;
+},
+
 lang() {
   return `<div class="menu">
     <h1 class="logo">${bubbleLogo(["WORD", "LAB"])}</h1>
@@ -2668,6 +2752,26 @@ document.addEventListener("pointercancel", (e) => endDrag(e, true));
 /* =========================================================
    INPUT
    ========================================================= */
+function gatePress(k) {
+  if (S.screen !== "gate" || Date.now() < G.lockUntil) return;
+  if (k === "⌫") { S.entry = S.entry.slice(0, -1); S.msg = ""; sfx.tap(); return render(); }
+  if (!/^\d$/.test(k) || S.entry.length >= GATE_LEN) return;
+  S.entry += k; sfx.tap();
+  if (S.entry.length < GATE_LEN) return render();
+  if (sha256hex("wbl-gate-v1:" + S.entry) === GATE_HASH) {
+    unlockedThisVisit = true;
+    try { localStorage.setItem(GATE_KEY, GATE_HASH); } catch (e) {}
+    sfx.win(); confetti(innerWidth / 2, innerHeight / 3, 120);
+    return go(CHOSEN ? "menu" : "lang");
+  }
+  G.tries++; S.entry = ""; S.shake = true; sfx.bad();
+  S.msg = "❌ That's not it. Try again · Ese no es. Intenta otra vez";
+  if (G.tries >= 5) {
+    G.tries = 0; G.lockUntil = Date.now() + 30000;
+    const tick = setInterval(() => { if (S.screen !== "gate") return clearInterval(tick); render(); if (Date.now() >= G.lockUntil) { clearInterval(tick); S.msg = ""; render(); } }, 1000);
+  }
+  render();
+}
 function setLang(l) {
   try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
   if (l === LANG && CHOSEN) return go("menu");
@@ -2679,6 +2783,7 @@ document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-act]"); if (!el || el.disabled) return;
   const a = el.dataset.act, v = el.dataset.v;
   switch (a) {
+    case "gkey": return gatePress(el.dataset.k);
     case "go": sfx.tap(); return go(el.dataset.to);
     case "setlang": sfx.snap(); return setLang(el.dataset.lang);
     case "chooselang": sfx.tap(); return go("lang");
@@ -2737,6 +2842,7 @@ document.addEventListener("click", (e) => {
   }
 });
 document.addEventListener("keydown", (e) => {
+  if (S.screen === "gate") { if (/^\d$/.test(e.key)) gatePress(e.key); else if (e.key === "Backspace") gatePress("⌫"); return; }
   if (e.key !== "Enter" || document.getElementById("vmodal")) return;
   if (S.screen === "work") build();
   else if (S.screen === "quiz" && S.picked !== null) quizNext();

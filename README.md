@@ -13,6 +13,18 @@ The start screen lets students choose a game:
 
 Each language keeps its own stars and scores. Link straight to a version with `?lang=en` or `?lang=es`, and switch any time with the 🌐 button.
 
+## Class code
+
+The game opens on a **class code** screen (a number keypad). Once a device enters the right code it is remembered, so students only type it once. Five wrong tries pause the keypad for 30 seconds.
+
+This is a light gate for a classroom, not real security: the page has no server, so the check runs in the browser. The code itself is never stored in the file, only a SHA-256 fingerprint (`GATE_HASH`). To change the code, generate a new fingerprint and replace `GATE_HASH` (and `GATE_LEN` if the length changes):
+
+```
+node -e 'console.log(require("crypto").createHash("sha256").update("wbl-gate-v1:" + "NEWCODE").digest("hex"))'
+```
+
+Changing the code locks every device again.
+
 ## Game modes
 
 | Mode | What students do |
